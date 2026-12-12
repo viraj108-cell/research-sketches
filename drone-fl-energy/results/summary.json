@@ -1,0 +1,139 @@
+{
+ "exp1": {
+  "optimized_J": 1.2719219810720133,
+  "equal_bw_optimized_cpu_power_J": 1.2897932236517184,
+  "equal_bw_max_cpu_J": 4.817005556851143,
+  "saving_vs_equal_bw_pct": 1.4298776972459122,
+  "saving_vs_max_cpu_pct": 73.73658931767139,
+  "layouts": 40,
+  "mean_planned_power_fraction_of_cap": 0.1772595463111753
+ },
+ "exp2": {
+  "5": {
+   "static, slack 0%": {
+    "energy_vs_static_pct": 0.0,
+    "round_failure_pct": 100.0,
+    "p95_lateness_ms": 5005.983200522334
+   },
+   "static, slack 10%": {
+    "energy_vs_static_pct": 7.043949648852155,
+    "round_failure_pct": 83.7,
+    "p95_lateness_ms": 3955.6750900719635
+   },
+   "static, slack 20%": {
+    "energy_vs_static_pct": 16.58572064837138,
+    "round_failure_pct": 45.5,
+    "p95_lateness_ms": 2954.5309885994334
+   },
+   "static, slack 5%": {
+    "energy_vs_static_pct": 3.271863026046251,
+    "round_failure_pct": 98.6,
+    "p95_lateness_ms": 4468.3290524504
+   },
+   "adaptive + 10% slack, est. error 0.3": {
+    "energy_vs_static_pct": 34.677658752363726,
+    "round_failure_pct": 15.299999999999999,
+    "p95_lateness_ms": 461.45959358674685
+   },
+   "adaptive, est. error 0.0": {
+    "energy_vs_static_pct": 28.97867500739133,
+    "round_failure_pct": 99.8,
+    "p95_lateness_ms": 663.9919604740631
+   },
+   "adaptive, est. error 0.3": {
+    "energy_vs_static_pct": 30.017580204588732,
+    "round_failure_pct": 100.0,
+    "p95_lateness_ms": 715.203501807348
+   },
+   "adaptive, est. error 0.6": {
+    "energy_vs_static_pct": 32.227902756428264,
+    "round_failure_pct": 99.8,
+    "p95_lateness_ms": 670.1101576102881
+   }
+  },
+  "10": {
+   "static, slack 0%": {
+    "energy_vs_static_pct": 0.0,
+    "round_failure_pct": 100.0,
+    "p95_lateness_ms": 738.4986189923999
+   },
+   "static, slack 10%": {
+    "energy_vs_static_pct": 7.841064291046651,
+    "round_failure_pct": 34.599999999999994,
+    "p95_lateness_ms": 331.5182771992164
+   },
+   "static, slack 20%": {
+    "energy_vs_static_pct": 18.526627509109204,
+    "round_failure_pct": 3.6999999999999997,
+    "p95_lateness_ms": 0.0
+   },
+   "static, slack 5%": {
+    "energy_vs_static_pct": 3.6365264241648987,
+    "round_failure_pct": 84.6,
+    "p95_lateness_ms": 530.7240477109411
+   },
+   "adaptive + 10% slack, est. error 0.3": {
+    "energy_vs_static_pct": 23.21961826050085,
+    "round_failure_pct": 0.5,
+    "p95_lateness_ms": 0.0
+   },
+   "adaptive, est. error 0.0": {
+    "energy_vs_static_pct": 13.538148792963467,
+    "round_failure_pct": 54.50000000000001,
+    "p95_lateness_ms": 75.00006402684535
+   },
+   "adaptive, est. error 0.3": {
+    "energy_vs_static_pct": 15.3564233594361,
+    "round_failure_pct": 99.5,
+    "p95_lateness_ms": 215.4157825336302
+   },
+   "adaptive, est. error 0.6": {
+    "energy_vs_static_pct": 20.278282399967694,
+    "round_failure_pct": 98.6,
+    "p95_lateness_ms": 362.20170035044623
+   }
+  },
+  "15": {
+   "static, slack 0%": {
+    "energy_vs_static_pct": 0.0,
+    "round_failure_pct": 100.0,
+    "p95_lateness_ms": 274.49090788409086
+   },
+   "static, slack 10%": {
+    "energy_vs_static_pct": 7.896221143404092,
+    "round_failure_pct": 0.8999999999999999,
+    "p95_lateness_ms": 0.0
+   },
+   "static, slack 20%": {
+    "energy_vs_static_pct": 18.677584592162177,
+    "round_failure_pct": 0.0,
+    "p95_lateness_ms": 0.0
+   },
+   "static, slack 5%": {
+    "energy_vs_static_pct": 3.660263763081373,
+    "round_failure_pct": 34.300000000000004,
+    "p95_lateness_ms": 106.00962810679596
+   },
+   "adaptive + 10% slack, est. error 0.3": {
+    "energy_vs_static_pct": 14.236822461490872,
+    "round_failure_pct": 0.2,
+    "p95_lateness_ms": 0.0
+   },
+   "adaptive, est. error 0.0": {
+    "energy_vs_static_pct": 4.060854938100156,
+    "round_failure_pct": 1.4000000000000001,
+    "p95_lateness_ms": 1.7763568394002505e-12
+   },
+   "adaptive, est. error 0.3": {
+    "energy_vs_static_pct": 6.096289674671396,
+    "round_failure_pct": 99.5,
+    "p95_lateness_ms": 210.54683400672462
+   },
+   "adaptive, est. error 0.6": {
+    "energy_vs_static_pct": 11.959476937560032,
+    "round_failure_pct": 98.5,
+    "p95_lateness_ms": 356.5638670554974
+   }
+  }
+ }
+}
