@@ -6,7 +6,7 @@ Small simulations and measurements, each built around one question raised by a r
 |---|---|---|
 | [drone-fl-energy](drone-fl-energy/) | What happens to an energy-optimal drone federated learning plan when the channel changes during upload? | Yao, Cal, Sun, IEEE IoT Journal 2025 |
 | [deadline-scheduling](deadline-scheduling/) | For deadline-sensitive IoT traffic, how much of the benefit of deadline-first scheduling comes from ordering, and how much from dropping packets that are already late? | Anjum, Agbaje, Hounsinou, Guizani, Olufowobi (D-NDNoT), IEEE IoT Journal 2024 |
-| [curriculum-probe-noise](curriculum-probe-noise/) | How does probe noise affect a closed-loop GRPO curriculum controller, and how few probe samples could it use? | Pant, Fu, Tonmoy, arXiv 2610.39056 |
+| [curriculum-probe-noise](curriculum-probe-noise/) | How does probe noise affect a closed-loop GRPO curriculum controller, and how few probe samples could it use? | Pant, Tonmoy, Fu, arXiv 2610.39056 |
 | [qkd-uav-gateways](qkd-uav-gateways/) | When one QKD-equipped UAV must run a fresh finite-key exchange with each gateway, how many gateways fit a deadline, and what do retries cost in authentication key? | Le, Tran, Mengel, arXiv 2611.14461 |
 | [xor-puf-attack](xor-puf-attack/) | How many challenge-response pairs does a modeling attack need when XOR PUF components see different challenges, and how does that grow with the number of components? | Zhuang group's work on component-differentially-challenged XOR PUFs |
 | [drone-dummy-attacks](drone-dummy-attacks/) | Do drone-assisted dummy locations hold up against a server that links queries over time? | Kadali, Lim, Newaz, Chae, Lee (SkyDummy), IEEE MASS 2024 |

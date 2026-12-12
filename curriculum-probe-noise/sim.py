@@ -1,6 +1,6 @@
 """How many probe samples does a closed-loop GRPO curriculum need?
 
-Builds on Pant, Fu, and Tonmoy, "When Does Closed-Loop Curriculum Adaptation Help GRPO? An Analysis
+Builds on Pant, Tonmoy, and Fu, "When Does Closed-Loop Curriculum Adaptation Help GRPO? An Analysis
 on Countdown" (arXiv 2610.39056). Their controller samples training problems from four difficulty
 buckets (2 to 5 operands) with a Gaussian-shaped weighting whose center moves from easy to hard at
 a pace set by an exponent beta_t, with spread sigma_t. Every 100 optimizer steps it measures greedy
@@ -52,21 +52,23 @@ def weights(t, beta, sigma):
     w = np.exp(-(np.arange(K)[None, :] - x) ** 2 / (2 * sigma[:, None] ** 2)) + P_MIN
     return w / w.sum(axis=1, keepdims=True)
 
-def run(method, m=100, runs=400, seed=0, fixed_set_churn=None):
-    """fixed_set_churn=None: each probe draws m fresh problems (binomial noise).
-    fixed_set_churn=c: like the paper, the probe set is a fixed set of m problems per bucket. Each
-    problem has its own difficulty; at each probe the model solves it if skill + churn noise beats
-    that difficulty, where the churn (std c, in logit units) models answers flipping between
-    checkpoints."""
+def run(method, m=100, runs=400, seed=0, persistence=None):
+    """persistence=None: each probe draws m fresh problems (binomial noise).
+    persistence=rho: like the paper, the probe set is a fixed set of m problems per bucket. Each
+    problem has a latent score g_i ~ N(0, 1). At each probe its effective score is
+    rho * g_i + sqrt(1 - rho^2) * noise, and the model solves it if Phi(score) < true accuracy.
+    The solve probability of every problem therefore averages exactly to the true accuracy, and rho
+    sets how much the outcomes on the same problems persist between probes (rho = 1: answers only
+    change when skill changes; rho = 0: like fresh samples)."""
+    from scipy.stats import norm
     rng = np.random.default_rng(seed)
     R = runs
-    if fixed_set_churn is not None:
-        # problem difficulty offsets: logistic, so the expected solve rate equals sigm(base + skill)
-        z = rng.logistic(size=(R, K, m))
+    if persistence is not None:
+        g = rng.standard_normal((R, K, m))
     skill = np.zeros((R, K)); base = logit(A0)
     beta = np.full(R, BETA_REF); sigma = np.full(R, SIGMA_REF)
     best = np.zeros((R, K)); best_true = np.zeros((R, K)); probe_err = []; beta_hist = []; sigma_hist = []
-    f_noisy = []; f_true = []; u_noisy = []; u_true = []
+    f_noisy = []; f_true = []; u_noisy = []; u_true = []; flips = []; prev_solved = None
     for t in range(T):
         acc = sigm(base + skill)
         if method == "grpo":
@@ -81,9 +83,14 @@ def run(method, m=100, runs=400, seed=0, fixed_set_churn=None):
         skill -= FORGET * (1 - p) * np.maximum(skill, 0)                              # slow forgetting
         if method in ("closed", "closed-margin") and (t + 1) % PROBE_EVERY == 0:
             true = sigm(base + skill)
-            if fixed_set_churn is not None:
-                churn = fixed_set_churn * rng.standard_normal((R, K, m))
-                A = ((base + skill)[:, :, None] + churn > z).mean(axis=2)
+            if persistence is not None:
+                rho = persistence
+                score = rho * g + np.sqrt(1 - rho ** 2) * rng.standard_normal((R, K, m))
+                solved = score < norm.ppf(true)[:, :, None]
+                if prev_solved is not None:
+                    flips.append(float(np.mean(solved != prev_solved)))
+                prev_solved = solved
+                A = solved.mean(axis=2)
             else:
                 A = true if m is None else rng.binomial(m, true) / m
             probe_err.append(np.abs(A - true).mean())
@@ -97,7 +104,7 @@ def run(method, m=100, runs=400, seed=0, fixed_set_churn=None):
             best = np.maximum(best, A)
             F = np.maximum(best - A, 0)[:, :2].max(axis=1)
             if method == "closed-margin" and m is not None:
-                # my variant: only count a drop as forgetting if it exceeds two standard errors
+                # my heuristic: only count a drop as forgetting if it exceeds two standard errors
                 se = np.sqrt(2 * np.clip(A, 0.02, 0.98) * (1 - np.clip(A, 0.02, 0.98)) / m)
                 F = np.maximum(best - A - 2 * se, 0)[:, :2].max(axis=1)
             best_true = np.maximum(best_true, true)
@@ -110,6 +117,7 @@ def run(method, m=100, runs=400, seed=0, fixed_set_churn=None):
                final_sd_across_runs=float(final.mean(axis=1).std()))
     if beta_hist:
         out["forgetting_signal_noisy"] = float(np.mean(f_noisy)); out["forgetting_signal_true"] = float(np.mean(f_true))
+        out["flip_rate_between_probes"] = float(np.mean(flips)) if flips else None
         out["pace_signal_abs_error"] = float(np.mean(np.abs(np.array(u_noisy) - np.array(u_true))))
         out["beta_traj"] = np.array(beta_hist)          # (probes, R)
         out["sigma_traj"] = np.array(sigma_hist)
@@ -125,8 +133,8 @@ if __name__ == "__main__":
         res[f"closed, m={m or 'exact'}"] = run("closed", m=m)
     for m in (100, 25):
         res[f"closed with 2-SE margin, m={m}"] = run("closed-margin", m=m)
-    for c in (0.0, 0.5, 1.0, 2.0):
-        res[f"closed, fixed set of 100, churn {c}"] = run("closed", m=100, fixed_set_churn=c, runs=200)
+    for rho in (1.0, 0.95, 0.8, 0.5, 0.0):
+        res[f"closed, fixed set of 100, persistence {rho}"] = run("closed", m=100, persistence=rho)
     ref_b = res["closed, m=exact"]["beta_traj"]; ref_s = res["closed, m=exact"]["sigma_traj"]
     summary = {}
     for name, r in res.items():
@@ -136,10 +144,10 @@ if __name__ == "__main__":
             row["sigma_dev_from_exact"] = float(np.abs(r["sigma_traj"] - ref_s.mean(axis=1, keepdims=True)).mean())
             row["final_beta_mean"] = float(r["beta_traj"][-1].mean())
             row["mean_sigma"] = float(r["sigma_traj"].mean())
-            for key in ("forgetting_signal_noisy", "forgetting_signal_true", "pace_signal_abs_error"):
+            for key in ("forgetting_signal_noisy", "forgetting_signal_true", "pace_signal_abs_error", "flip_rate_between_probes"):
                 row[key] = r[key]
         summary[name] = row
-        print(name, {k: (round(v, 3) if isinstance(v, float) else [round(x, 3) for x in v]) for k, v in row.items()}, flush=True)
+        print(name, {k: (round(v, 3) if isinstance(v, float) else v if v is None else [round(x, 3) for x in v]) for k, v in row.items()}, flush=True)
     # probe cost relative to training generations (paper: 100 problems x 4 buckets every 100 steps)
     train_gens = BATCH * GROUP * PROBE_EVERY
     summary["probe_generations_per_100_steps"] = {str(m): 4 * (m or 0) for m in ms[1:]}
