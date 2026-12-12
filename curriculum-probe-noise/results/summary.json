@@ -34,7 +34,8 @@
   "mean_sigma": 0.5086283365961433,
   "forgetting_signal_noisy": 0.014420508349483694,
   "forgetting_signal_true": 0.014420508349483694,
-  "pace_signal_abs_error": 0.0
+  "pace_signal_abs_error": 0.0,
+  "flip_rate_between_probes": null
  },
  "closed, m=400": {
   "final_mean": 0.33417858995992916,
@@ -51,7 +52,8 @@
   "mean_sigma": 0.5249662887108018,
   "forgetting_signal_noisy": 0.035729296875,
   "forgetting_signal_true": 0.013939321626838735,
-  "pace_signal_abs_error": 0.014258942241290047
+  "pace_signal_abs_error": 0.014258942241290047,
+  "flip_rate_between_probes": null
  },
  "closed, m=100": {
   "final_mean": 0.3377906699494072,
@@ -68,7 +70,8 @@
   "mean_sigma": 0.5492769828545208,
   "forgetting_signal_noisy": 0.0663625,
   "forgetting_signal_true": 0.01311814036402559,
-  "pace_signal_abs_error": 0.029181052326729483
+  "pace_signal_abs_error": 0.029181052326729483,
+  "flip_rate_between_probes": null
  },
  "closed, m=50": {
   "final_mean": 0.34102695442838427,
@@ -85,7 +88,8 @@
   "mean_sigma": 0.5714408332040045,
   "forgetting_signal_noisy": 0.094153125,
   "forgetting_signal_true": 0.012447681874078591,
-  "pace_signal_abs_error": 0.042549292497414494
+  "pace_signal_abs_error": 0.042549292497414494,
+  "flip_rate_between_probes": null
  },
  "closed, m=25": {
   "final_mean": 0.34526677763509356,
@@ -102,7 +106,8 @@
   "mean_sigma": 0.5994596755079425,
   "forgetting_signal_noisy": 0.13172500000000004,
   "forgetting_signal_true": 0.011353021164969071,
-  "pace_signal_abs_error": 0.06090983253816439
+  "pace_signal_abs_error": 0.06090983253816439,
+  "flip_rate_between_probes": null
  },
  "closed, m=10": {
   "final_mean": 0.3516867421516542,
@@ -119,7 +124,8 @@
   "mean_sigma": 0.6462997294802278,
   "forgetting_signal_noisy": 0.21371874999999999,
   "forgetting_signal_true": 0.009494633786951378,
-  "pace_signal_abs_error": 0.10016495610839239
+  "pace_signal_abs_error": 0.10016495610839239,
+  "flip_rate_between_probes": null
  },
  "closed, m=5": {
   "final_mean": 0.3543258986896501,
@@ -136,7 +142,8 @@
   "mean_sigma": 0.6673052518198717,
   "forgetting_signal_noisy": 0.30259375,
   "forgetting_signal_true": 0.008721692218740258,
-  "pace_signal_abs_error": 0.14869898701266632
+  "pace_signal_abs_error": 0.14869898701266632,
+  "flip_rate_between_probes": null
  },
  "closed with 2-SE margin, m=100": {
   "final_mean": 0.3307918929609363,
@@ -153,7 +160,8 @@
   "mean_sigma": 0.5034315288503841,
   "forgetting_signal_noisy": 0.005814976259503212,
   "forgetting_signal_true": 0.01449175554464001,
-  "pace_signal_abs_error": 0.029287583542900553
+  "pace_signal_abs_error": 0.029287583542900553,
+  "flip_rate_between_probes": null
  },
  "closed with 2-SE margin, m=25": {
   "final_mean": 0.3295130020642813,
@@ -170,75 +178,98 @@
   "mean_sigma": 0.5058928777196904,
   "forgetting_signal_noisy": 0.008727585777545765,
   "forgetting_signal_true": 0.014545788871359726,
-  "pace_signal_abs_error": 0.06076791957087707
+  "pace_signal_abs_error": 0.06076791957087707,
+  "flip_rate_between_probes": null
  },
- "closed, fixed set of 100, churn 0.0": {
-  "final_mean": 0.3313236242322747,
-  "final_sd": 0.0038948131704051943,
+ "closed, fixed set of 100, persistence 1.0": {
+  "final_mean": 0.33165445103027935,
+  "final_sd": 0.003958949050337254,
   "final_by_bucket": [
-   0.6935130989609067,
-   0.4135985019714456,
-   0.16303717675604065,
-   0.05514571924070594
+   0.6937271668307626,
+   0.41440229099367903,
+   0.1633193896544987,
+   0.05516895664217734
   ],
-  "beta_dev_from_exact": 0.010377506861022527,
-  "sigma_dev_from_exact": 0.0038593773367149573,
-  "final_beta_mean": 0.42756030495636016,
-  "mean_sigma": 0.5100529497207781,
-  "forgetting_signal_noisy": 0.016909375000000004,
-  "forgetting_signal_true": 0.014423535066252761,
-  "pace_signal_abs_error": 0.030448555780628196
+  "beta_dev_from_exact": 0.010144605287710268,
+  "sigma_dev_from_exact": 0.0034969456115132923,
+  "final_beta_mean": 0.42868845307949,
+  "mean_sigma": 0.5099498877613813,
+  "forgetting_signal_noisy": 0.016639062500000003,
+  "forgetting_signal_true": 0.014402563214191328,
+  "pace_signal_abs_error": 0.02987395009565198,
+  "flip_rate_between_probes": 0.012494583333333332
  },
- "closed, fixed set of 100, churn 0.5": {
-  "final_mean": 0.33401180649215945,
-  "final_sd": 0.00404353353209614,
+ "closed, fixed set of 100, persistence 0.95": {
+  "final_mean": 0.3340985990480847,
+  "final_sd": 0.0038800461912498908,
   "final_by_bucket": [
-   0.6959367115457611,
-   0.41965627368123726,
-   0.16534034381489002,
-   0.05511389692674928
+   0.6959839753932276,
+   0.4199927116840425,
+   0.16536878467965496,
+   0.05504892443541414
   ],
-  "beta_dev_from_exact": 0.010048024281333064,
-  "sigma_dev_from_exact": 0.016921402263814837,
-  "final_beta_mean": 0.42180604729641585,
-  "mean_sigma": 0.5255440255324708,
-  "forgetting_signal_noisy": 0.03632812500000001,
-  "forgetting_signal_true": 0.013966034824695885,
-  "pace_signal_abs_error": 0.03144754125951276
+  "beta_dev_from_exact": 0.009437523295875326,
+  "sigma_dev_from_exact": 0.018058778593871568,
+  "final_beta_mean": 0.425241964591887,
+  "mean_sigma": 0.5266839075262468,
+  "forgetting_signal_noisy": 0.0379328125,
+  "forgetting_signal_true": 0.013953391731736433,
+  "pace_signal_abs_error": 0.030035234486765382,
+  "flip_rate_between_probes": 0.08994791666666667
  },
- "closed, fixed set of 100, churn 1.0": {
-  "final_mean": 0.3336893092478716,
-  "final_sd": 0.004114383349114692,
+ "closed, fixed set of 100, persistence 0.8": {
+  "final_mean": 0.335632425518899,
+  "final_sd": 0.0034670140119949545,
   "final_by_bucket": [
-   0.6955931821182958,
-   0.4192823725138372,
-   0.16484140788559834,
-   0.05504027447375472
+   0.6977469270951255,
+   0.4237819671127462,
+   0.1660154959069619,
+   0.054985311960762735
   ],
-  "beta_dev_from_exact": 0.012592184291274268,
-  "sigma_dev_from_exact": 0.025767605565171416,
-  "final_beta_mean": 0.4091990070344718,
-  "mean_sigma": 0.5343959421613147,
-  "forgetting_signal_noisy": 0.04723437500000001,
-  "forgetting_signal_true": 0.013794069907981776,
-  "pace_signal_abs_error": 0.04072684496408677
+  "beta_dev_from_exact": 0.00834650914654245,
+  "sigma_dev_from_exact": 0.028340647785859218,
+  "final_beta_mean": 0.42385065755182544,
+  "mean_sigma": 0.5369676518079868,
+  "forgetting_signal_noisy": 0.05067500000000002,
+  "forgetting_signal_true": 0.013513799165577918,
+  "pace_signal_abs_error": 0.029289964471087324,
+  "flip_rate_between_probes": 0.17137124999999997
  },
- "closed, fixed set of 100, churn 2.0": {
-  "final_mean": 0.32461719321732635,
-  "final_sd": 0.005190811765101972,
+ "closed, fixed set of 100, persistence 0.5": {
+  "final_mean": 0.33698144732867485,
+  "final_sd": 0.0031566250858612215,
   "final_by_bucket": [
-   0.6834827985054125,
-   0.39944329865197126,
-   0.16039859843526424,
-   0.05514407727665767
+   0.6992429570784694,
+   0.4269379253339609,
+   0.16680229485772335,
+   0.054942612044545557
   ],
-  "beta_dev_from_exact": 0.03904606038599411,
-  "sigma_dev_from_exact": 0.0370755120983533,
-  "final_beta_mean": 0.3691074182448604,
-  "mean_sigma": 0.5457038486944965,
-  "forgetting_signal_noisy": 0.060628125,
-  "forgetting_signal_true": 0.01373883175880364,
-  "pace_signal_abs_error": 0.12472594699882773
+  "beta_dev_from_exact": 0.007254545324982755,
+  "sigma_dev_from_exact": 0.03617112909900318,
+  "final_beta_mean": 0.4233762913512413,
+  "mean_sigma": 0.5447993598771121,
+  "forgetting_signal_noisy": 0.06086093750000002,
+  "forgetting_signal_true": 0.01334667585620628,
+  "pace_signal_abs_error": 0.02929280407855407,
+  "flip_rate_between_probes": 0.2489829166666667
+ },
+ "closed, fixed set of 100, persistence 0.0": {
+  "final_mean": 0.3375959538244729,
+  "final_sd": 0.0029771223533362748,
+  "final_by_bucket": [
+   0.7000814366294729,
+   0.42869536126965035,
+   0.1667080256213628,
+   0.054898991777405405
+  ],
+  "beta_dev_from_exact": 0.006732076115937574,
+  "sigma_dev_from_exact": 0.040023014896973234,
+  "final_beta_mean": 0.42170859844746017,
+  "mean_sigma": 0.548651303956918,
+  "forgetting_signal_noisy": 0.06545937500000001,
+  "forgetting_signal_true": 0.01322866496673109,
+  "pace_signal_abs_error": 0.029292227629358302,
+  "flip_rate_between_probes": 0.28987750000000007
  },
  "probe_generations_per_100_steps": {
   "400": 1600,
