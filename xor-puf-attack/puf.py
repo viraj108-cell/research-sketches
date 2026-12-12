@@ -45,6 +45,8 @@ class XorPUF:
         self.masks = rng.choice([-1, 1], size=(k, NSTAGE))
         self.perms = [np.arange(NSTAGE) if i == 0 else rng.permutation(NSTAGE) for i in range(k)]
     def comp_challenge(self, c, i):
+        if self.transform == "indep":                  # c holds k*64 bits; component i uses its own slice
+            return c[:, i * NSTAGE:(i + 1) * NSTAGE]
         if self.transform == "mask":
             return c * self.masks[i]
         if self.transform == "perm":
@@ -53,8 +55,13 @@ class XorPUF:
     def delays(self, c, noise=0.0, rng=None):
         out = []
         for i in range(len(self.w)):
-            w = self.w[i] if noise == 0 else self.w[i] + noise * rng.standard_normal(self.w[i].shape)
-            out.append(features(self.comp_challenge(c, i)) @ w)
+            f = features(self.comp_challenge(c, i))
+            d = f @ self.w[i]
+            if noise:
+                # independent noise on every weight, freshly drawn for every evaluation of every CRP;
+                # since all features are +-1, that adds N(0, noise^2 * 65) to each delay
+                d = d + noise * np.sqrt(f.shape[1]) * rng.standard_normal(len(d))
+            out.append(d)
         return np.array(out)                       # shape (k, N)
     def aware_features(self, c):
         """features an attacker who knows the (public) design would use: each component's own parity features."""
@@ -119,18 +126,30 @@ def crps_to_target(b, k, tr, at):
 
 def reliability_by_transform(n=20000, k=4, noise=0.05, reps=5):
     rng = np.random.default_rng(77); out = {}
-    for tr in ("none", "mask", "perm"):
+    for tr in ("none", "mask", "perm", "indep"):
         flips = []
         for _ in range(reps):
-            p = XorPUF(k, rng, tr); c = rng.choice([-1, 1], size=(n, NSTAGE))
+            p = XorPUF(k, rng, tr); c = rng.choice([-1, 1], size=(n, NSTAGE * (k if tr == "indep" else 1)))
             flips.append(np.mean(p.respond(c, noise, rng) != p.respond(c, noise, rng)))
         out[tr] = float(100 * np.mean(flips))
     return out
 
 if __name__ == "__main__":
+    import sys
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
     a = experiment_a(np.random.default_rng(5))
     a_tr = reliability_by_transform()
+    if "--reliability-only" in sys.argv:          # rerun experiment A only and keep B's saved results
+        old = json.load(open(os.path.join(OUT, "summary.json")))
+        old["reliability_flip_pct"] = a; old["reliability_k4_noise0.05_by_transform"] = a_tr
+        json.dump(old, open(os.path.join(OUT, "summary.json"), "w"), indent=1)
+        fig, ax = plt.subplots(figsize=(5.5, 3.6))
+        for s_, c in zip(a, ["#2f855a", "#2b6cb0", "#c53030"]):
+            ks = sorted(int(x) for x in a[s_]); ax.plot(ks, [a[s_][kk] for kk in ks], "o-", color=c, label=f"noise {s_}")
+        ax.set_xlabel("Number of XORed arbiter PUFs (k)"); ax.set_ylabel("Responses that flip between\ntwo evaluations (%)")
+        ax.set_title("Experiment A: XOR makes responses less stable"); ax.legend()
+        plt.tight_layout(); plt.savefig(os.path.join(OUT, "reliability.png"), dpi=150); plt.close()
+        print(a, a_tr); sys.exit()
     b = experiment_b()
     table = {f"{k}|{tr}|{at}": crps_to_target(b, k, tr, at) for k in (2, 3, 4) for tr, at in SCHEMES}
     json.dump({"reliability_flip_pct": a, "reliability_k4_noise0.05_by_transform": a_tr,
