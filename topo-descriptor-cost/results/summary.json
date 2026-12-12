@@ -1,0 +1,97 @@
+{
+ "tokens_per_stage": [
+  3136,
+  784,
+  196,
+  49
+ ],
+ "region_px": [
+  32,
+  64,
+  128,
+  192
+ ],
+ "serial_seconds_per_image_by_stage": [
+  0.956158872333333,
+  0.6414399858333203,
+  0.574601712499998,
+  0.33450356716666835
+ ],
+ "serial_seconds_per_image": 2.50670413783332,
+ "ph_call_share_of_stage_time": [
+  0.6134556432684178,
+  0.6790905036805853,
+  0.7373129319794661,
+  0.7999493634368162
+ ],
+ "single_image_latency": {
+  "serial_median": 2.5402839080000206,
+  "serial_range": [
+   2.3802843650000227,
+   2.7537987430000044
+  ],
+  "parallel2_median": 1.7748588255000186,
+  "parallel2_range": [
+   1.687325799000007,
+   1.9202726839999968
+  ],
+  "parallel2_first_call_with_pool_start": 2.064720056999988,
+  "identical": true
+ },
+ "downsampled": {
+  "stage3|x2|plain": {
+   "seconds_per_image": 0.2161276683333142,
+   "speedup": 2.6586217161878674,
+   "relative_PI_change": 0.8897705240104093,
+   "relative_long_band_change": 0.4114215434525494
+  },
+  "stage3|x2|renorm": {
+   "seconds_per_image": 0.20259716116667428,
+   "speedup": 2.8361784992005887,
+   "relative_PI_change": 0.8839782366444204,
+   "relative_long_band_change": 0.2737467833990884
+  },
+  "stage3|x4|plain": {
+   "seconds_per_image": 0.09285129683332609,
+   "speedup": 6.188408047024311,
+   "relative_PI_change": 0.9839266904485336,
+   "relative_long_band_change": 0.7376220501564476
+  },
+  "stage3|x4|renorm": {
+   "seconds_per_image": 0.08838194266668135,
+   "speedup": 6.501347392498696,
+   "relative_PI_change": 0.9831887908074369,
+   "relative_long_band_change": 0.5206467305976047
+  },
+  "stage4|x2|plain": {
+   "seconds_per_image": 0.09491373800001195,
+   "speedup": 3.5242903104988472,
+   "relative_PI_change": 0.8880444354674933,
+   "relative_long_band_change": 0.3097648015441605
+  },
+  "stage4|x2|renorm": {
+   "seconds_per_image": 0.09357704366667956,
+   "speedup": 3.574632773804722,
+   "relative_PI_change": 0.8833959651362425,
+   "relative_long_band_change": 0.1856981087999381
+  },
+  "stage4|x4|plain": {
+   "seconds_per_image": 0.043440826333333384,
+   "speedup": 7.700211883630635,
+   "relative_PI_change": 0.9812517970682677,
+   "relative_long_band_change": 0.6122572234968553
+  },
+  "stage4|x4|renorm": {
+   "seconds_per_image": 0.037664495833335344,
+   "speedup": 8.881137521310256,
+   "relative_PI_change": 0.9808697272625806,
+   "relative_long_band_change": 0.4005172077267937
+  }
+ },
+ "whole_pipeline_speedup_downsample_x2": 1.3133455185123737,
+ "whole_pipeline_speedup_downsample_x4": 1.445710350200758,
+ "neighbor_shift_change_stages3_4": 0.18404752967759616,
+ "neighbor_shift_change_long_band": 0.6736908163874453,
+ "share_of_total_persistence_below_0.1": 0.9317666538744226,
+ "share_below_0.1_without_pixel_noise": 0.039675330622662285
+}
