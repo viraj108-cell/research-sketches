@@ -9,6 +9,8 @@ Small simulations and measurements, each built around one question raised by a r
 | [curriculum-probe-noise](curriculum-probe-noise/) | How does probe noise affect a closed-loop GRPO curriculum controller, and how few probe samples could it use? | Pant, Tonmoy, Fu, arXiv 2610.39056 |
 | [qkd-uav-gateways](qkd-uav-gateways/) | When one QKD-equipped UAV must run a fresh finite-key exchange with each gateway, how many gateways fit a deadline, and what do retries cost in authentication key? | Le, Tran, Mengel, arXiv 2611.14461 |
 | [xor-puf-attack](xor-puf-attack/) | How many challenge-response pairs does a modeling attack need when XOR PUF components see different challenges, and how does that grow with the number of components? | Zhuang group's work on component-differentially-challenged XOR PUFs |
+| [swarm-nest-queue](swarm-nest-queue/) | Can a simple queueing model fitted on small swarms predict congestion at a foraging swarm's collection zone? | Gonzalez, Lu, IEEE IRCE 2025 |
+| [prequant-artifacts](prequant-artifacts/) | What does correcting pre-quantization staircase artifacts cost, stage by stage, and what happens to the error bound? | Jiao et al., IEEE IPDPS 2026 |
 | [drone-dummy-attacks](drone-dummy-attacks/) | Do drone-assisted dummy locations hold up against a server that links queries over time? | Kadali, Lim, Newaz, Chae, Lee (SkyDummy), IEEE MASS 2024 |
 | [secure-msg-recovery](secure-msg-recovery/) | When a secure message connector recovers from tampered, dropped, duplicated, and reordered messages, does it pick out exactly the messages that need recovery, and what does that depend on? | Gutierrez Carballo, Shin, Gomaa, ICSOFT 2026 |
 
