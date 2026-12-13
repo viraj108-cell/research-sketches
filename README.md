@@ -19,6 +19,9 @@ Small simulations and measurements, each built around one question raised by a r
 | [fl-fence-attacks](fl-fence-attacks/) | How much harm can a poisoning client do while staying near FedECPA-style outlier fences, and how much honest information do the fences discard when data is uneven? | Olapojoye, Salman, Baza, Alshehri (FedECPA), Sensors 2025 |
 | [authz-gate-cost](authz-gate-cost/) | What does an execution-time authorization gate for LLM smart-home assistants cost on its own, and how should it behave when its policy store is unreachable? | Zaman, Gyawali, Popoviciu, Jiang, Huang, Chataut, arXiv 2612.12274 |
 | [tile-line-concentrations](tile-line-concentrations/) | How far can concentration errors move the expected length of the one-pad probabilistic tile line (the open question in Section 7)? | Bajaj, Fu, Schweller, arXiv 2612.01022 |
+| [zo-layer-choice](zo-layer-choice/) | Does zeroth-order fine-tuning of a single layer beat tuning the whole model in a small network, and does it forget less? | Yu, Wang, Wang, Almalky, Zuo, Niu, Lin, Rakin, Fan, Yang, arXiv 2606.05516 |
+| [ts-known-mechanism](ts-known-mechanism/) | Does the forecaster with the lowest error also respond correctly when the cause changes, in telemetry with a known mechanism? | Li Zhang, SDM 2025 Blue Sky, arXiv 2503.14869 |
+| [vlm-nav-latency](vlm-nav-latency/) | How do command delay and query interval each affect a slow navigator steering a fast controller? | C. Y. Wang, MS thesis (UTRGV, 2026), and Wang et al., ICMLA 2026 |
 
 Everything here runs on a regular laptop with Python, NumPy, SciPy, and Matplotlib (plus scikit-learn or cripser where a folder says so).
 
