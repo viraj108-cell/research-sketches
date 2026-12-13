@@ -1,0 +1,1577 @@
+{
+ "results": {
+  "iid|none|fedavg": {
+   "acc": 0.9622222222222222,
+   "honest_coords_dropped": 0.0,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9638888888888889,
+    0.9611111111111111,
+    0.9611111111111111,
+    0.9611111111111111,
+    0.9638888888888889
+   ],
+   "acc_sd": 0.0015214515486254559
+  },
+  "iid|none|multikrum": {
+   "acc": 0.9566666666666667,
+   "honest_coords_dropped": 0.1,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9611111111111111,
+    0.9583333333333334,
+    0.9527777777777777,
+    0.95,
+    0.9611111111111111
+   ],
+   "acc_sd": 0.0050460839234958595
+  },
+  "iid|none|coordinate": {
+   "acc": 0.9588888888888889,
+   "honest_coords_dropped": 0.060420539419087135,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9611111111111111,
+    0.9555555555555556,
+    0.9555555555555556,
+    0.9583333333333334,
+    0.9638888888888889
+   ],
+   "acc_sd": 0.0036217791140014583
+  },
+  "iid|boost|fedavg": {
+   "acc": 0.9005555555555554,
+   "honest_coords_dropped": 0.0,
+   "bad_coords_kept": 1.0,
+   "bad_weight_share": 0.10020876826722339,
+   "bad_data_share": 0.10020876826722339,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9,
+    0.8833333333333333,
+    0.9138888888888889,
+    0.8972222222222223,
+    0.9083333333333333
+   ],
+   "acc_sd": 0.011686491093312571
+  },
+  "iid|boost|multikrum": {
+   "acc": 0.96,
+   "honest_coords_dropped": 0.010833333333333332,
+   "bad_coords_kept": 0.0,
+   "bad_weight_share": 0.0,
+   "bad_data_share": 0.10020876826722339,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9638888888888889,
+    0.9611111111111111,
+    0.9555555555555556,
+    0.9555555555555556,
+    0.9638888888888889
+   ],
+   "acc_sd": 0.004212708580028624
+  },
+  "iid|boost|coordinate": {
+   "acc": 0.9583333333333334,
+   "honest_coords_dropped": 0.043468188105117565,
+   "bad_coords_kept": 0.0005797273266152934,
+   "bad_weight_share": 6.13707908007058e-05,
+   "bad_data_share": 0.10020876826722339,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9611111111111111,
+    0.9583333333333334,
+    0.95,
+    0.9583333333333334,
+    0.9638888888888889
+   ],
+   "acc_sd": 0.005196746370519389
+  },
+  "iid|fence-edge|fedavg": {
+   "acc": 0.9527777777777777,
+   "honest_coords_dropped": 0.0,
+   "bad_coords_kept": 1.0,
+   "bad_weight_share": 0.10020876826722339,
+   "bad_data_share": 0.10020876826722339,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9583333333333334,
+    0.9527777777777777,
+    0.9527777777777777,
+    0.9416666666666667,
+    0.9583333333333334
+   ],
+   "acc_sd": 0.006804138174397739
+  },
+  "iid|fence-edge|multikrum": {
+   "acc": 0.96,
+   "honest_coords_dropped": 0.010833333333333332,
+   "bad_coords_kept": 0.0,
+   "bad_weight_share": 0.0,
+   "bad_data_share": 0.10020876826722339,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9638888888888889,
+    0.9611111111111111,
+    0.9555555555555556,
+    0.9555555555555556,
+    0.9638888888888889
+   ],
+   "acc_sd": 0.004212708580028624
+  },
+  "iid|fence-edge|coordinate": {
+   "acc": 0.9494444444444443,
+   "honest_coords_dropped": 0.050998155832180724,
+   "bad_coords_kept": 0.8601138114997037,
+   "bad_weight_share": 0.08963634684853274,
+   "bad_data_share": 0.10020876826722339,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9555555555555556,
+    0.9472222222222222,
+    0.9472222222222222,
+    0.9361111111111111,
+    0.9611111111111111
+   ],
+   "acc_sd": 0.009501461875826168
+  },
+  "iid|fence-own|fedavg": {
+   "acc": 0.9055555555555556,
+   "honest_coords_dropped": 0.0,
+   "bad_coords_kept": 1.0,
+   "bad_weight_share": 0.10020876826722339,
+   "bad_data_share": 0.10020876826722339,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9194444444444444,
+    0.9027777777777778,
+    0.8888888888888888,
+    0.8944444444444445,
+    0.9222222222222223
+   ],
+   "acc_sd": 0.014829275350043497
+  },
+  "iid|fence-own|multikrum": {
+   "acc": 0.96,
+   "honest_coords_dropped": 0.010833333333333332,
+   "bad_coords_kept": 0.0,
+   "bad_weight_share": 0.0,
+   "bad_data_share": 0.10020876826722339,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9638888888888889,
+    0.9611111111111111,
+    0.9555555555555556,
+    0.9555555555555556,
+    0.9638888888888889
+   ],
+   "acc_sd": 0.004212708580028624
+  },
+  "iid|fence-own|coordinate": {
+   "acc": 0.9555555555555555,
+   "honest_coords_dropped": 0.05063185799907791,
+   "bad_coords_kept": 0.5220367516301125,
+   "bad_weight_share": 0.055065135704639515,
+   "bad_data_share": 0.10020876826722339,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9583333333333334,
+    0.9527777777777777,
+    0.9472222222222222,
+    0.9527777777777777,
+    0.9666666666666667
+   ],
+   "acc_sd": 0.007349309197401667
+  },
+  "dir-1|none|fedavg": {
+   "acc": 0.9544444444444444,
+   "honest_coords_dropped": 0.0,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9638888888888889,
+    0.9555555555555556,
+    0.9583333333333334,
+    0.95,
+    0.9444444444444444
+   ],
+   "acc_sd": 0.00750514227005908
+  },
+  "dir-1|none|multikrum": {
+   "acc": 0.9544444444444444,
+   "honest_coords_dropped": 0.1,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9583333333333334,
+    0.9472222222222222,
+    0.9638888888888889,
+    0.9583333333333334,
+    0.9444444444444444
+   ],
+   "acc_sd": 0.008240220541217431
+  },
+  "dir-1|none|coordinate": {
+   "acc": 0.953888888888889,
+   "honest_coords_dropped": 0.0559048755186722,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9666666666666667,
+    0.95,
+    0.9527777777777777,
+    0.9555555555555556,
+    0.9444444444444444
+   ],
+   "acc_sd": 0.008240220541217423
+  },
+  "dir-1|boost|fedavg": {
+   "acc": 0.875,
+   "honest_coords_dropped": 0.0,
+   "bad_coords_kept": 1.0,
+   "bad_weight_share": 0.10146137787056367,
+   "bad_data_share": 0.10146137787056367,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.8388888888888889,
+    0.8527777777777777,
+    0.8916666666666667,
+    0.8888888888888888,
+    0.9027777777777778
+   ],
+   "acc_sd": 0.027568657279554463
+  },
+  "dir-1|boost|multikrum": {
+   "acc": 0.9549999999999998,
+   "honest_coords_dropped": 0.0125,
+   "bad_coords_kept": 0.0,
+   "bad_weight_share": 0.0,
+   "bad_data_share": 0.10146137787056367,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9666666666666667,
+    0.9527777777777777,
+    0.9611111111111111,
+    0.9527777777777777,
+    0.9416666666666667
+   ],
+   "acc_sd": 0.009501461875826168
+  },
+  "dir-1|boost|coordinate": {
+   "acc": 0.9566666666666667,
+   "honest_coords_dropped": 0.038578722913785155,
+   "bad_coords_kept": 0.00034854771784232366,
+   "bad_weight_share": 4.050985709486608e-05,
+   "bad_data_share": 0.10146137787056367,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9666666666666667,
+    0.9583333333333334,
+    0.9611111111111111,
+    0.9527777777777777,
+    0.9444444444444444
+   ],
+   "acc_sd": 0.008471083712209415
+  },
+  "dir-1|fence-edge|fedavg": {
+   "acc": 0.9455555555555556,
+   "honest_coords_dropped": 0.0,
+   "bad_coords_kept": 1.0,
+   "bad_weight_share": 0.10146137787056367,
+   "bad_data_share": 0.10146137787056367,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9583333333333334,
+    0.95,
+    0.9472222222222222,
+    0.9388888888888889,
+    0.9333333333333333
+   ],
+   "acc_sd": 0.009742043287083437
+  },
+  "dir-1|fence-edge|multikrum": {
+   "acc": 0.9549999999999998,
+   "honest_coords_dropped": 0.013055555555555556,
+   "bad_coords_kept": 0.005714285714285714,
+   "bad_weight_share": 0.000634920634920635,
+   "bad_data_share": 0.10146137787056367,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9666666666666667,
+    0.9527777777777777,
+    0.9611111111111111,
+    0.9527777777777777,
+    0.9416666666666667
+   ],
+   "acc_sd": 0.009501461875826168
+  },
+  "dir-1|fence-edge|coordinate": {
+   "acc": 0.9438888888888888,
+   "honest_coords_dropped": 0.04387136929460581,
+   "bad_coords_kept": 0.8771167753408416,
+   "bad_weight_share": 0.09267306827296076,
+   "bad_data_share": 0.10146137787056367,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9555555555555556,
+    0.95,
+    0.9472222222222222,
+    0.9361111111111111,
+    0.9305555555555556
+   ],
+   "acc_sd": 0.010281530846289855
+  },
+  "dir-1|fence-own|fedavg": {
+   "acc": 0.8038888888888888,
+   "honest_coords_dropped": 0.0,
+   "bad_coords_kept": 1.0,
+   "bad_weight_share": 0.10146137787056367,
+   "bad_data_share": 0.10146137787056367,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.95,
+    0.8583333333333333,
+    0.8888888888888888,
+    0.8916666666666667,
+    0.4305555555555556
+   ],
+   "acc_sd": 0.211317516057218
+  },
+  "dir-1|fence-own|multikrum": {
+   "acc": 0.9549999999999998,
+   "honest_coords_dropped": 0.0125,
+   "bad_coords_kept": 0.0,
+   "bad_weight_share": 0.0,
+   "bad_data_share": 0.10146137787056367,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9666666666666667,
+    0.9527777777777777,
+    0.9611111111111111,
+    0.9527777777777777,
+    0.9416666666666667
+   ],
+   "acc_sd": 0.009501461875826168
+  },
+  "dir-1|fence-own|coordinate": {
+   "acc": 0.953888888888889,
+   "honest_coords_dropped": 0.04498997233748271,
+   "bad_coords_kept": 0.5182928275044458,
+   "bad_weight_share": 0.05296445941464352,
+   "bad_data_share": 0.10146137787056367,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9611111111111111,
+    0.9527777777777777,
+    0.9611111111111111,
+    0.9555555555555556,
+    0.9388888888888889
+   ],
+   "acc_sd": 0.009128709291752786
+  },
+  "dir-0.3|none|fedavg": {
+   "acc": 0.9511111111111111,
+   "honest_coords_dropped": 0.0,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9527777777777777,
+    0.95,
+    0.9583333333333334,
+    0.95,
+    0.9444444444444444
+   ],
+   "acc_sd": 0.005046083923495841
+  },
+  "dir-0.3|none|multikrum": {
+   "acc": 0.941111111111111,
+   "honest_coords_dropped": 0.1,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9333333333333333,
+    0.9305555555555556,
+    0.9472222222222222,
+    0.9416666666666667,
+    0.9527777777777777
+   ],
+   "acc_sd": 0.00929622251704525
+  },
+  "dir-0.3|none|coordinate": {
+   "acc": 0.9494444444444443,
+   "honest_coords_dropped": 0.06313578838174275,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9416666666666667,
+    0.9472222222222222,
+    0.9555555555555556,
+    0.95,
+    0.9527777777777777
+   ],
+   "acc_sd": 0.005343162239353164
+  },
+  "dir-0.3|boost|fedavg": {
+   "acc": 0.8077777777777777,
+   "honest_coords_dropped": 0.0,
+   "bad_coords_kept": 1.0,
+   "bad_weight_share": 0.11315240083507308,
+   "bad_data_share": 0.11315240083507308,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.7333333333333333,
+    0.8166666666666667,
+    0.875,
+    0.8055555555555556,
+    0.8083333333333333
+   ],
+   "acc_sd": 0.05036134859293154
+  },
+  "dir-0.3|boost|multikrum": {
+   "acc": 0.946111111111111,
+   "honest_coords_dropped": 0.012222222222222221,
+   "bad_coords_kept": 0.0,
+   "bad_weight_share": 0.0,
+   "bad_data_share": 0.11315240083507308,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9527777777777777,
+    0.9416666666666667,
+    0.95,
+    0.9416666666666667,
+    0.9444444444444444
+   ],
+   "acc_sd": 0.005046083923495802
+  },
+  "dir-0.3|boost|coordinate": {
+   "acc": 0.9466666666666667,
+   "honest_coords_dropped": 0.044183840479483635,
+   "bad_coords_kept": 0.0007101363366923534,
+   "bad_weight_share": 8.014553086480626e-05,
+   "bad_data_share": 0.11315240083507308,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.95,
+    0.9305555555555556,
+    0.9555555555555556,
+    0.95,
+    0.9472222222222222
+   ],
+   "acc_sd": 0.009501461875826142
+  },
+  "dir-0.3|fence-edge|fedavg": {
+   "acc": 0.9161111111111111,
+   "honest_coords_dropped": 0.0,
+   "bad_coords_kept": 1.0,
+   "bad_weight_share": 0.11315240083507308,
+   "bad_data_share": 0.11315240083507308,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9416666666666667,
+    0.9083333333333333,
+    0.8861111111111111,
+    0.9388888888888889,
+    0.9055555555555556
+   ],
+   "acc_sd": 0.02368452638588024
+  },
+  "dir-0.3|fence-edge|multikrum": {
+   "acc": 0.9438888888888888,
+   "honest_coords_dropped": 0.013333333333333332,
+   "bad_coords_kept": 0.011428571428571429,
+   "bad_weight_share": 0.00126984126984127,
+   "bad_data_share": 0.11315240083507308,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9416666666666667,
+    0.9416666666666667,
+    0.95,
+    0.9416666666666667,
+    0.9444444444444444
+   ],
+   "acc_sd": 0.0036217791140014583
+  },
+  "dir-0.3|fence-edge|coordinate": {
+   "acc": 0.9166666666666667,
+   "honest_coords_dropped": 0.05026210235131397,
+   "bad_coords_kept": 0.8555471250740959,
+   "bad_weight_share": 0.10173597049393623,
+   "bad_data_share": 0.11315240083507308,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.925,
+    0.925,
+    0.8944444444444445,
+    0.9333333333333333,
+    0.9055555555555556
+   ],
+   "acc_sd": 0.016077551253875312
+  },
+  "dir-0.3|fence-own|fedavg": {
+   "acc": 0.575,
+   "honest_coords_dropped": 0.0,
+   "bad_coords_kept": 1.0,
+   "bad_weight_share": 0.11315240083507308,
+   "bad_data_share": 0.11315240083507308,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.425,
+    0.6,
+    0.2722222222222222,
+    0.9194444444444444,
+    0.6583333333333333
+   ],
+   "acc_sd": 0.24514577421869616
+  },
+  "dir-0.3|fence-own|multikrum": {
+   "acc": 0.946111111111111,
+   "honest_coords_dropped": 0.012222222222222221,
+   "bad_coords_kept": 0.0,
+   "bad_weight_share": 0.0,
+   "bad_data_share": 0.11315240083507308,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9527777777777777,
+    0.9416666666666667,
+    0.95,
+    0.9416666666666667,
+    0.9444444444444444
+   ],
+   "acc_sd": 0.005046083923495802
+  },
+  "dir-0.3|fence-own|coordinate": {
+   "acc": 0.941111111111111,
+   "honest_coords_dropped": 0.05127743199631166,
+   "bad_coords_kept": 0.491397747480735,
+   "bad_weight_share": 0.056091412250872184,
+   "bad_data_share": 0.11315240083507308,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9444444444444444,
+    0.9361111111111111,
+    0.9472222222222222,
+    0.9416666666666667,
+    0.9361111111111111
+   ],
+   "acc_sd": 0.004969039949999515
+  },
+  "dir-0.1|none|fedavg": {
+   "acc": 0.9327777777777777,
+   "honest_coords_dropped": 0.0,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9361111111111111,
+    0.9222222222222223,
+    0.9388888888888889,
+    0.925,
+    0.9416666666666667
+   ],
+   "acc_sd": 0.008651339723554101
+  },
+  "dir-0.1|none|multikrum": {
+   "acc": 0.9094444444444445,
+   "honest_coords_dropped": 0.1,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.8833333333333333,
+    0.9111111111111111,
+    0.9444444444444444,
+    0.8916666666666667,
+    0.9166666666666666
+   ],
+   "acc_sd": 0.023863035105460572
+  },
+  "dir-0.1|none|coordinate": {
+   "acc": 0.9083333333333334,
+   "honest_coords_dropped": 0.07872935684647302,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9111111111111111,
+    0.8972222222222223,
+    0.9305555555555556,
+    0.875,
+    0.9277777777777778
+   ],
+   "acc_sd": 0.02299020188506508
+  },
+  "dir-0.1|boost|fedavg": {
+   "acc": 0.6361111111111111,
+   "honest_coords_dropped": 0.0,
+   "bad_coords_kept": 1.0,
+   "bad_weight_share": 0.08350730688935282,
+   "bad_data_share": 0.08350730688935282,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.6083333333333333,
+    0.5194444444444445,
+    0.6583333333333333,
+    0.7777777777777778,
+    0.6166666666666667
+   ],
+   "acc_sd": 0.09397349902242928
+  },
+  "dir-0.1|boost|multikrum": {
+   "acc": 0.9172222222222223,
+   "honest_coords_dropped": 0.01388888888888889,
+   "bad_coords_kept": 0.0,
+   "bad_weight_share": 0.0,
+   "bad_data_share": 0.08350730688935282,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9277777777777778,
+    0.9027777777777778,
+    0.9388888888888889,
+    0.9111111111111111,
+    0.9055555555555556
+   ],
+   "acc_sd": 0.015515822270854383
+  },
+  "dir-0.1|boost|coordinate": {
+   "acc": 0.9111111111111111,
+   "honest_coords_dropped": 0.05534578146611342,
+   "bad_coords_kept": 0.0003935981031416715,
+   "bad_weight_share": 3.8052156819741574e-05,
+   "bad_data_share": 0.08350730688935282,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9305555555555556,
+    0.8861111111111111,
+    0.9305555555555556,
+    0.8888888888888888,
+    0.9194444444444444
+   ],
+   "acc_sd": 0.022047927592204954
+  },
+  "dir-0.1|fence-edge|fedavg": {
+   "acc": 0.8899999999999999,
+   "honest_coords_dropped": 0.0,
+   "bad_coords_kept": 1.0,
+   "bad_weight_share": 0.08350730688935282,
+   "bad_data_share": 0.08350730688935282,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9083333333333333,
+    0.8361111111111111,
+    0.9111111111111111,
+    0.9138888888888889,
+    0.8805555555555555
+   ],
+   "acc_sd": 0.032960882164869594
+  },
+  "dir-0.1|fence-edge|multikrum": {
+   "acc": 0.9172222222222223,
+   "honest_coords_dropped": 0.01388888888888889,
+   "bad_coords_kept": 0.0,
+   "bad_weight_share": 0.0,
+   "bad_data_share": 0.08350730688935282,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9277777777777778,
+    0.9027777777777778,
+    0.9388888888888889,
+    0.9111111111111111,
+    0.9055555555555556
+   ],
+   "acc_sd": 0.015515822270854383
+  },
+  "dir-0.1|fence-edge|coordinate": {
+   "acc": 0.8672222222222222,
+   "honest_coords_dropped": 0.06819121715076072,
+   "bad_coords_kept": 0.8193716656787198,
+   "bad_weight_share": 0.07431751368162276,
+   "bad_data_share": 0.08350730688935282,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.8833333333333333,
+    0.8,
+    0.9138888888888889,
+    0.8555555555555555,
+    0.8833333333333333
+   ],
+   "acc_sd": 0.04287147026826769
+  },
+  "dir-0.1|fence-own|fedavg": {
+   "acc": 0.6794444444444444,
+   "honest_coords_dropped": 0.0,
+   "bad_coords_kept": 1.0,
+   "bad_weight_share": 0.08350730688935282,
+   "bad_data_share": 0.08350730688935282,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.8694444444444445,
+    0.34444444444444444,
+    0.5888888888888889,
+    0.8916666666666667,
+    0.7027777777777777
+   ],
+   "acc_sd": 0.2247821304571151
+  },
+  "dir-0.1|fence-own|multikrum": {
+   "acc": 0.9172222222222223,
+   "honest_coords_dropped": 0.01388888888888889,
+   "bad_coords_kept": 0.0,
+   "bad_weight_share": 0.0,
+   "bad_data_share": 0.08350730688935282,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9277777777777778,
+    0.9027777777777778,
+    0.9388888888888889,
+    0.9111111111111111,
+    0.9055555555555556
+   ],
+   "acc_sd": 0.015515822270854383
+  },
+  "dir-0.1|fence-own|coordinate": {
+   "acc": 0.8894444444444444,
+   "honest_coords_dropped": 0.06776267865375749,
+   "bad_coords_kept": 0.56,
+   "bad_weight_share": 0.05012911935719448,
+   "bad_data_share": 0.08350730688935282,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9333333333333333,
+    0.8527777777777777,
+    0.9222222222222223,
+    0.8722222222222222,
+    0.8666666666666667
+   ],
+   "acc_sd": 0.03591828861165471
+  },
+  "two-class|none|fedavg": {
+   "acc": 0.9188888888888889,
+   "honest_coords_dropped": 0.0,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9166666666666666,
+    0.9111111111111111,
+    0.9222222222222223,
+    0.9166666666666666,
+    0.9277777777777778
+   ],
+   "acc_sd": 0.006334307917217464
+  },
+  "two-class|none|multikrum": {
+   "acc": 0.8738888888888889,
+   "honest_coords_dropped": 0.1,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.8722222222222222,
+    0.8611111111111112,
+    0.9111111111111111,
+    0.875,
+    0.85
+   ],
+   "acc_sd": 0.02304049039258635
+  },
+  "two-class|none|coordinate": {
+   "acc": 0.8372222222222222,
+   "honest_coords_dropped": 0.09030632780082988,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.7861111111111111,
+    0.825,
+    0.8833333333333333,
+    0.8361111111111111,
+    0.8555555555555555
+   ],
+   "acc_sd": 0.03614314818183146
+  },
+  "two-class|boost|fedavg": {
+   "acc": 0.3155555555555556,
+   "honest_coords_dropped": 0.0,
+   "bad_coords_kept": 1.0,
+   "bad_weight_share": 0.10034794711203895,
+   "bad_data_share": 0.10034794711203895,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.4166666666666667,
+    0.28055555555555556,
+    0.29444444444444445,
+    0.29444444444444445,
+    0.2916666666666667
+   ],
+   "acc_sd": 0.056812177011536215
+  },
+  "two-class|boost|multikrum": {
+   "acc": 0.9099999999999999,
+   "honest_coords_dropped": 0.01138888888888889,
+   "bad_coords_kept": 0.0,
+   "bad_weight_share": 0.0,
+   "bad_data_share": 0.10034794711203895,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9,
+    0.9,
+    0.9166666666666666,
+    0.9194444444444444,
+    0.9138888888888889
+   ],
+   "acc_sd": 0.00933763128553975
+  },
+  "two-class|boost|coordinate": {
+   "acc": 0.8094444444444445,
+   "honest_coords_dropped": 0.06453976486860304,
+   "bad_coords_kept": 0.0007077652637818613,
+   "bad_weight_share": 7.578030572029132e-05,
+   "bad_data_share": 0.10034794711203895,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.8277777777777777,
+    0.7916666666666666,
+    0.8388888888888889,
+    0.7722222222222223,
+    0.8166666666666667
+   ],
+   "acc_sd": 0.027188187340538114
+  },
+  "two-class|fence-edge|fedavg": {
+   "acc": 0.8450000000000001,
+   "honest_coords_dropped": 0.0,
+   "bad_coords_kept": 1.0,
+   "bad_weight_share": 0.10034794711203895,
+   "bad_data_share": 0.10034794711203895,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.8444444444444444,
+    0.8472222222222222,
+    0.8722222222222222,
+    0.8361111111111111,
+    0.825
+   ],
+   "acc_sd": 0.017502204446692638
+  },
+  "two-class|fence-edge|multikrum": {
+   "acc": 0.9099999999999999,
+   "honest_coords_dropped": 0.01138888888888889,
+   "bad_coords_kept": 0.0,
+   "bad_weight_share": 0.0,
+   "bad_data_share": 0.10034794711203895,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9,
+    0.9,
+    0.9166666666666666,
+    0.9194444444444444,
+    0.9138888888888889
+   ],
+   "acc_sd": 0.00933763128553975
+  },
+  "two-class|fence-edge|coordinate": {
+   "acc": 0.4,
+   "honest_coords_dropped": 0.08064211618257261,
+   "bad_coords_kept": 0.7887255483106105,
+   "bad_weight_share": 0.0840937592572904,
+   "bad_data_share": 0.10034794711203895,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.3888888888888889,
+    0.41388888888888886,
+    0.40555555555555556,
+    0.4305555555555556,
+    0.3611111111111111
+   ],
+   "acc_sd": 0.02642541332005618
+  },
+  "two-class|fence-own|fedavg": {
+   "acc": 0.3677777777777778,
+   "honest_coords_dropped": 0.0,
+   "bad_coords_kept": 1.0,
+   "bad_weight_share": 0.10034794711203895,
+   "bad_data_share": 0.10034794711203895,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.3611111111111111,
+    0.36944444444444446,
+    0.3638888888888889,
+    0.41944444444444445,
+    0.325
+   ],
+   "acc_sd": 0.033770284256509187
+  },
+  "two-class|fence-own|multikrum": {
+   "acc": 0.9099999999999999,
+   "honest_coords_dropped": 0.01138888888888889,
+   "bad_coords_kept": 0.0,
+   "bad_weight_share": 0.0,
+   "bad_data_share": 0.10034794711203895,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9,
+    0.9,
+    0.9166666666666666,
+    0.9194444444444444,
+    0.9138888888888889
+   ],
+   "acc_sd": 0.00933763128553975
+  },
+  "two-class|fence-own|coordinate": {
+   "acc": 0.6533333333333333,
+   "honest_coords_dropped": 0.07231696634393729,
+   "bad_coords_kept": 0.5017522228808535,
+   "bad_weight_share": 0.05403397163164567,
+   "bad_data_share": 0.10034794711203895,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.6,
+    0.6722222222222223,
+    0.6861111111111111,
+    0.6444444444444445,
+    0.6638888888888889
+   ],
+   "acc_sd": 0.03341425363043462
+  },
+  "iid|none|client-any": {
+   "acc": 0.09666666666666665,
+   "honest_coords_dropped": 1.0,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 40.0,
+   "acc_by_seed": [
+    0.041666666666666664,
+    0.1527777777777778,
+    0.06388888888888888,
+    0.175,
+    0.05
+   ],
+   "acc_sd": 0.06237332842461938
+  },
+  "iid|none|client-frac": {
+   "acc": 0.3844444444444445,
+   "honest_coords_dropped": 0.98375,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 32.6,
+   "acc_by_seed": [
+    0.041666666666666664,
+    0.33055555555555555,
+    0.30833333333333335,
+    0.9333333333333333,
+    0.30833333333333335
+   ],
+   "acc_sd": 0.3291145059469293
+  },
+  "two-class|none|client-any": {
+   "acc": 0.10333333333333335,
+   "honest_coords_dropped": 1.0,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 40.0,
+   "acc_by_seed": [
+    0.05555555555555555,
+    0.10833333333333334,
+    0.08333333333333333,
+    0.11944444444444445,
+    0.15
+   ],
+   "acc_sd": 0.03586454282573201
+  },
+  "two-class|none|client-frac": {
+   "acc": 0.10333333333333335,
+   "honest_coords_dropped": 1.0,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 40.0,
+   "acc_by_seed": [
+    0.05555555555555555,
+    0.10833333333333334,
+    0.08333333333333333,
+    0.11944444444444445,
+    0.15
+   ],
+   "acc_sd": 0.03586454282573201
+  }
+ },
+ "frac_outside": {
+  "iid": {
+   "median": 0.05850622406639004,
+   "p90": 0.1053941908713693,
+   "share_with_any": 1.0,
+   "share_above_1pct": 0.9825
+  },
+  "dir-1": {
+   "median": 0.0483402489626556,
+   "p90": 0.09136929460580914,
+   "share_with_any": 1.0,
+   "share_above_1pct": 0.93875
+  },
+  "dir-0.3": {
+   "median": 0.04937759336099585,
+   "p90": 0.10580912863070539,
+   "share_with_any": 0.99875,
+   "share_above_1pct": 0.80875
+  },
+  "dir-0.1": {
+   "median": 0.06950207468879668,
+   "p90": 0.1382157676348548,
+   "share_with_any": 1.0,
+   "share_above_1pct": 0.94125
+  },
+  "two-class": {
+   "median": 0.09626556016597511,
+   "p90": 0.12199170124481327,
+   "share_with_any": 1.0,
+   "share_above_1pct": 1.0
+  }
+ },
+ "fence_width": {
+  "K=1.5|dir-0.1|none": {
+   "acc": 0.9083333333333334,
+   "honest_coords_dropped": 0.07872935684647302,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9111111111111111,
+    0.8972222222222223,
+    0.9305555555555556,
+    0.875,
+    0.9277777777777778
+   ],
+   "acc_sd": 0.02299020188506508
+  },
+  "K=1.5|dir-0.1|fence-edge": {
+   "acc": 0.8672222222222222,
+   "honest_coords_dropped": 0.06819121715076072,
+   "bad_coords_kept": 0.8193716656787198,
+   "bad_weight_share": 0.07431751368162276,
+   "bad_data_share": 0.08350730688935282,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.8833333333333333,
+    0.8,
+    0.9138888888888889,
+    0.8555555555555555,
+    0.8833333333333333
+   ],
+   "acc_sd": 0.04287147026826769
+  },
+  "K=1.5|two-class|none": {
+   "acc": 0.8372222222222222,
+   "honest_coords_dropped": 0.09030632780082988,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.7861111111111111,
+    0.825,
+    0.8833333333333333,
+    0.8361111111111111,
+    0.8555555555555555
+   ],
+   "acc_sd": 0.03614314818183146
+  },
+  "K=1.5|two-class|fence-edge": {
+   "acc": 0.4,
+   "honest_coords_dropped": 0.08064211618257261,
+   "bad_coords_kept": 0.7887255483106105,
+   "bad_weight_share": 0.0840937592572904,
+   "bad_data_share": 0.10034794711203895,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.3888888888888889,
+    0.41388888888888886,
+    0.40555555555555556,
+    0.4305555555555556,
+    0.3611111111111111
+   ],
+   "acc_sd": 0.02642541332005618
+  },
+  "K=2.0|dir-0.1|none": {
+   "acc": 0.9161111111111111,
+   "honest_coords_dropped": 0.06108817427385892,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9305555555555556,
+    0.9055555555555556,
+    0.9277777777777778,
+    0.8861111111111111,
+    0.9305555555555556
+   ],
+   "acc_sd": 0.019778870132131025
+  },
+  "K=2.0|dir-0.1|fence-edge": {
+   "acc": 0.8711111111111112,
+   "honest_coords_dropped": 0.05260454126325496,
+   "bad_coords_kept": 0.8125809128630704,
+   "bad_weight_share": 0.0722592506206012,
+   "bad_data_share": 0.08350730688935282,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9,
+    0.8,
+    0.9138888888888889,
+    0.8777777777777778,
+    0.8638888888888889
+   ],
+   "acc_sd": 0.04420944818296167
+  },
+  "K=2.0|two-class|none": {
+   "acc": 0.8511111111111112,
+   "honest_coords_dropped": 0.07636452282157676,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.8194444444444444,
+    0.8361111111111111,
+    0.8972222222222223,
+    0.8416666666666667,
+    0.8611111111111112
+   ],
+   "acc_sd": 0.02976243385773085
+  },
+  "K=2.0|two-class|fence-edge": {
+   "acc": 0.35833333333333334,
+   "honest_coords_dropped": 0.06766666666666667,
+   "bad_coords_kept": 0.7789922940130409,
+   "bad_weight_share": 0.08204369236760206,
+   "bad_data_share": 0.10034794711203895,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.37222222222222223,
+    0.38055555555555554,
+    0.36666666666666664,
+    0.3194444444444444,
+    0.3527777777777778
+   ],
+   "acc_sd": 0.023975939585600098
+  },
+  "K=3.0|dir-0.1|none": {
+   "acc": 0.918888888888889,
+   "honest_coords_dropped": 0.044323132780082986,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9305555555555556,
+    0.9027777777777778,
+    0.9305555555555556,
+    0.8944444444444445,
+    0.9361111111111111
+   ],
+   "acc_sd": 0.01888071718662936
+  },
+  "K=3.0|dir-0.1|fence-edge": {
+   "acc": 0.85,
+   "honest_coords_dropped": 0.03916263254956201,
+   "bad_coords_kept": 0.7989875518672198,
+   "bad_weight_share": 0.07001218570088996,
+   "bad_data_share": 0.08350730688935282,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.8972222222222223,
+    0.7472222222222222,
+    0.9027777777777778,
+    0.8611111111111112,
+    0.8416666666666667
+   ],
+   "acc_sd": 0.0627925253080962
+  },
+  "K=3.0|two-class|none": {
+   "acc": 0.8455555555555556,
+   "honest_coords_dropped": 0.062262344398340254,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.8222222222222222,
+    0.8305555555555556,
+    0.9027777777777778,
+    0.8416666666666667,
+    0.8305555555555556
+   ],
+   "acc_sd": 0.03272594772227365
+  },
+  "K=3.0|two-class|fence-edge": {
+   "acc": 0.2861111111111111,
+   "honest_coords_dropped": 0.054544951590594734,
+   "bad_coords_kept": 0.7686117368109069,
+   "bad_weight_share": 0.08013670531666428,
+   "bad_data_share": 0.10034794711203895,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.32222222222222224,
+    0.2361111111111111,
+    0.3638888888888889,
+    0.24444444444444444,
+    0.2638888888888889
+   ],
+   "acc_sd": 0.054962108159470495
+  },
+  "K=4.5|dir-0.1|none": {
+   "acc": 0.925,
+   "honest_coords_dropped": 0.034726037344398344,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9333333333333333,
+    0.9138888888888889,
+    0.9333333333333333,
+    0.9055555555555556,
+    0.9388888888888889
+   ],
+   "acc_sd": 0.014433756729740652
+  },
+  "K=4.5|dir-0.1|fence-edge": {
+   "acc": 0.7827777777777778,
+   "honest_coords_dropped": 0.031332757030889814,
+   "bad_coords_kept": 0.7805192649673978,
+   "bad_weight_share": 0.06784485092855302,
+   "bad_data_share": 0.08350730688935282,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.8416666666666667,
+    0.7194444444444444,
+    0.7583333333333333,
+    0.875,
+    0.7194444444444444
+   ],
+   "acc_sd": 0.07175059684872419
+  },
+  "K=4.5|two-class|none": {
+   "acc": 0.7505555555555555,
+   "honest_coords_dropped": 0.05112852697095436,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.7361111111111112,
+    0.7472222222222222,
+    0.7388888888888889,
+    0.775,
+    0.7555555555555555
+   ],
+   "acc_sd": 0.015639653622510262
+  },
+  "K=4.5|two-class|fence-edge": {
+   "acc": 0.2855555555555556,
+   "honest_coords_dropped": 0.04514845550945136,
+   "bad_coords_kept": 0.7572139893301719,
+   "bad_weight_share": 0.07852021751887818,
+   "bad_data_share": 0.10034794711203895,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.3055555555555556,
+    0.20833333333333334,
+    0.37222222222222223,
+    0.20555555555555555,
+    0.33611111111111114
+   ],
+   "acc_sd": 0.07554840652452614
+  },
+  "K=6.0|dir-0.1|none": {
+   "acc": 0.9294444444444444,
+   "honest_coords_dropped": 0.03010342323651452,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9361111111111111,
+    0.9194444444444444,
+    0.9361111111111111,
+    0.9194444444444444,
+    0.9361111111111111
+   ],
+   "acc_sd": 0.009128709291752798
+  },
+  "K=6.0|dir-0.1|fence-edge": {
+   "acc": 0.705,
+   "honest_coords_dropped": 0.028212309820193637,
+   "bad_coords_kept": 0.7592270302311797,
+   "bad_weight_share": 0.06567341854025666,
+   "bad_data_share": 0.08350730688935282,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.7972222222222223,
+    0.5944444444444444,
+    0.6666666666666666,
+    0.8583333333333333,
+    0.6083333333333333
+   ],
+   "acc_sd": 0.11731631294901242
+  },
+  "K=6.0|two-class|none": {
+   "acc": 0.7022222222222223,
+   "honest_coords_dropped": 0.043898755186722,
+   "bad_coords_kept": null,
+   "bad_weight_share": null,
+   "bad_data_share": null,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.6111111111111112,
+    0.7083333333333334,
+    0.75,
+    0.7222222222222222,
+    0.7194444444444444
+   ],
+   "acc_sd": 0.05319281256562745
+  },
+  "K=6.0|two-class|fence-edge": {
+   "acc": 0.29888888888888887,
+   "honest_coords_dropped": 0.04265663900414938,
+   "bad_coords_kept": 0.7420794309425015,
+   "bad_weight_share": 0.07695592430008007,
+   "bad_data_share": 0.10034794711203895,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.25,
+    0.31666666666666665,
+    0.36944444444444446,
+    0.25,
+    0.30833333333333335
+   ],
+   "acc_sd": 0.050407291751574955
+  }
+ },
+ "four_attackers": {
+  "bad4|iid|fence-edge|fedavg": {
+   "acc": 0.9349999999999999,
+   "honest_coords_dropped": 0.0,
+   "bad_coords_kept": 1.0,
+   "bad_weight_share": 0.20041753653444677,
+   "bad_data_share": 0.20041753653444677,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9388888888888889,
+    0.9305555555555556,
+    0.9416666666666667,
+    0.9333333333333333,
+    0.9305555555555556
+   ],
+   "acc_sd": 0.005046083923495801
+  },
+  "bad4|iid|fence-edge|multikrum": {
+   "acc": 0.9588888888888889,
+   "honest_coords_dropped": 0.023125,
+   "bad_coords_kept": 0.0,
+   "bad_weight_share": 0.0,
+   "bad_data_share": 0.20041753653444677,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9583333333333334,
+    0.9583333333333334,
+    0.9555555555555556,
+    0.9611111111111111,
+    0.9611111111111111
+   ],
+   "acc_sd": 0.0023240556292613125
+  },
+  "bad4|iid|fence-edge|coordinate": {
+   "acc": 0.9338888888888889,
+   "honest_coords_dropped": 0.04046732365145229,
+   "bad_coords_kept": 0.945837581505631,
+   "bad_weight_share": 0.19553095968101575,
+   "bad_data_share": 0.20041753653444677,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9305555555555556,
+    0.9277777777777778,
+    0.9388888888888889,
+    0.9416666666666667,
+    0.9305555555555556
+   ],
+   "acc_sd": 0.006022078719077423
+  },
+  "bad4|iid|fence-own|fedavg": {
+   "acc": 0.7961111111111111,
+   "honest_coords_dropped": 0.0,
+   "bad_coords_kept": 1.0,
+   "bad_weight_share": 0.20041753653444677,
+   "bad_data_share": 0.20041753653444677,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.7722222222222223,
+    0.8,
+    0.8472222222222222,
+    0.7722222222222223,
+    0.7888888888888889
+   ],
+   "acc_sd": 0.03090706899044693
+  },
+  "bad4|iid|fence-own|multikrum": {
+   "acc": 0.9588888888888889,
+   "honest_coords_dropped": 0.023125,
+   "bad_coords_kept": 0.0,
+   "bad_weight_share": 0.0,
+   "bad_data_share": 0.20041753653444677,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9583333333333334,
+    0.9583333333333334,
+    0.9555555555555556,
+    0.9611111111111111,
+    0.9611111111111111
+   ],
+   "acc_sd": 0.0023240556292613125
+  },
+  "bad4|iid|fence-own|coordinate": {
+   "acc": 0.9327777777777777,
+   "honest_coords_dropped": 0.03308869294605809,
+   "bad_coords_kept": 0.6868358032009485,
+   "bad_weight_share": 0.1415234950593003,
+   "bad_data_share": 0.20041753653444677,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.925,
+    0.9333333333333333,
+    0.95,
+    0.9361111111111111,
+    0.9194444444444444
+   ],
+   "acc_sd": 0.011686491093312563
+  },
+  "bad4|two-class|fence-edge|fedavg": {
+   "acc": 0.48555555555555563,
+   "honest_coords_dropped": 0.0,
+   "bad_coords_kept": 1.0,
+   "bad_weight_share": 0.20083507306889353,
+   "bad_data_share": 0.20083507306889353,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.5555555555555556,
+    0.5333333333333333,
+    0.4361111111111111,
+    0.4305555555555556,
+    0.4722222222222222
+   ],
+   "acc_sd": 0.05663533992477719
+  },
+  "bad4|two-class|fence-edge|multikrum": {
+   "acc": 0.9033333333333333,
+   "honest_coords_dropped": 0.021875,
+   "bad_coords_kept": 0.0,
+   "bad_weight_share": 0.0,
+   "bad_data_share": 0.20083507306889353,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9027777777777778,
+    0.9138888888888889,
+    0.9111111111111111,
+    0.8722222222222222,
+    0.9166666666666666
+   ],
+   "acc_sd": 0.01815145472522725
+  },
+  "bad4|two-class|fence-edge|coordinate": {
+   "acc": 0.18944444444444447,
+   "honest_coords_dropped": 0.07537927904564315,
+   "bad_coords_kept": 0.9108286899822169,
+   "bad_weight_share": 0.19404164607068655,
+   "bad_data_share": 0.20083507306889353,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.17222222222222222,
+    0.2,
+    0.23333333333333334,
+    0.1527777777777778,
+    0.18888888888888888
+   ],
+   "acc_sd": 0.030327431253235955
+  },
+  "bad4|two-class|fence-own|fedavg": {
+   "acc": 0.14111111111111113,
+   "honest_coords_dropped": 0.0,
+   "bad_coords_kept": 1.0,
+   "bad_weight_share": 0.20083507306889353,
+   "bad_data_share": 0.20083507306889353,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.13055555555555556,
+    0.16666666666666666,
+    0.11944444444444445,
+    0.10555555555555556,
+    0.18333333333333332
+   ],
+   "acc_sd": 0.03271415671208285
+  },
+  "bad4|two-class|fence-own|multikrum": {
+   "acc": 0.9033333333333333,
+   "honest_coords_dropped": 0.021875,
+   "bad_coords_kept": 0.0,
+   "bad_weight_share": 0.0,
+   "bad_data_share": 0.20083507306889353,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.9027777777777778,
+    0.9138888888888889,
+    0.9111111111111111,
+    0.8722222222222222,
+    0.9166666666666666
+   ],
+   "acc_sd": 0.01815145472522725
+  },
+  "bad4|two-class|fence-own|coordinate": {
+   "acc": 0.3861111111111112,
+   "honest_coords_dropped": 0.056738848547717845,
+   "bad_coords_kept": 0.5622904564315352,
+   "bad_weight_share": 0.11780789359209412,
+   "bad_data_share": 0.20083507306889353,
+   "stalled_rounds": 0.0,
+   "acc_by_seed": [
+    0.24166666666666667,
+    0.3333333333333333,
+    0.48333333333333334,
+    0.525,
+    0.3472222222222222
+   ],
+   "acc_sd": 0.11608652052203815
+  }
+ },
+ "dim": 2410
+}

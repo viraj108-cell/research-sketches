@@ -16,6 +16,7 @@ Small simulations and measurements, each built around one question raised by a r
 | [secure-msg-recovery](secure-msg-recovery/) | When a secure message connector recovers from tampered, dropped, duplicated, and reordered messages, does it pick out exactly the messages that need recovery, and what does that depend on? | Gutierrez Carballo, Shin, Gomaa, ICSOFT 2026 |
 | [topo-descriptor-cost](topo-descriptor-cost/) | For a topology-aware vision transformer, what does computing per-token persistent homology descriptors cost for one image, and which shortcuts keep the descriptors close? | Gu, Li, Meng, Zheng, Tang, Fu, Chen (TRiST), arXiv 2611.07431 |
 | [bootstrapped-shaping](bootstrapped-shaping/) | Where does the speedup from bootstrapped reward shaping come from, and why can the shaping scale go well past the proven range in a gridworld? | Adamczyk, Makarenko, Tiomkin, Kulkarni, AAAI 2025 |
+| [fl-fence-attacks](fl-fence-attacks/) | How much harm can a poisoning client do while staying near FedECPA-style outlier fences, and how much honest information do the fences discard when data is uneven? | Olapojoye, Salman, Baza, Alshehri (FedECPA), Sensors 2025 |
 
 Everything here runs on a regular laptop with Python, NumPy, SciPy, and Matplotlib (plus scikit-learn or cripser where a folder says so).
 
