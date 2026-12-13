@@ -22,6 +22,8 @@ Small simulations and measurements, each built around one question raised by a r
 | [zo-layer-choice](zo-layer-choice/) | Does zeroth-order fine-tuning of a single layer beat tuning the whole model in a small network, and does it forget less? | Yu, Wang, Wang, Almalky, Zuo, Niu, Lin, Rakin, Fan, Yang, arXiv 2606.05516 |
 | [ts-known-mechanism](ts-known-mechanism/) | Does the forecaster with the lowest error also respond correctly when the cause changes, in telemetry with a known mechanism? | Li Zhang, SDM 2025 Blue Sky, arXiv 2503.14869 |
 | [vlm-nav-latency](vlm-nav-latency/) | How do command delay and query interval each affect a slow navigator steering a fast controller? | C. Y. Wang, MS thesis (UTRGV, 2026), and Wang et al., ICMLA 2026 |
+| [parallel-budget-search](parallel-budget-search/) | How does a parallel iteration-budget guarantee look in running time, and what schedule fits processors of unequal speed? | Bin Fu, arXiv 2607.28902 |
+| [void-stepcycle-kinetics](void-stepcycle-kinetics/) | Does a (3, 1) void step-cycle simulation of a CRN keep the original's probabilities, or only its reachable outcomes? | Luchsinger, Massie, Schweller, Tomai, Wylie, LNCS 2025 |
 
 Everything here runs on a regular laptop with Python, NumPy, SciPy, and Matplotlib (plus scikit-learn or cripser where a folder says so).
 
