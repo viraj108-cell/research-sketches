@@ -17,6 +17,8 @@ Small simulations and measurements, each built around one question raised by a r
 | [topo-descriptor-cost](topo-descriptor-cost/) | For a topology-aware vision transformer, what does computing per-token persistent homology descriptors cost for one image, and which shortcuts keep the descriptors close? | Gu, Li, Meng, Zheng, Tang, Fu, Chen (TRiST), arXiv 2611.07431 |
 | [bootstrapped-shaping](bootstrapped-shaping/) | Where does the speedup from bootstrapped reward shaping come from, and why can the shaping scale go well past the proven range in a gridworld? | Adamczyk, Makarenko, Tiomkin, Kulkarni, AAAI 2025 |
 | [fl-fence-attacks](fl-fence-attacks/) | How much harm can a poisoning client do while staying near FedECPA-style outlier fences, and how much honest information do the fences discard when data is uneven? | Olapojoye, Salman, Baza, Alshehri (FedECPA), Sensors 2025 |
+| [authz-gate-cost](authz-gate-cost/) | What does an execution-time authorization gate for LLM smart-home assistants cost on its own, and how should it behave when its policy store is unreachable? | Zaman, Gyawali, Popoviciu, Jiang, Huang, Chataut, arXiv 2612.12274 |
+| [tile-line-concentrations](tile-line-concentrations/) | How far can concentration errors move the expected length of the one-pad probabilistic tile line (the open question in Section 7)? | Bajaj, Fu, Schweller, arXiv 2612.01022 |
 
 Everything here runs on a regular laptop with Python, NumPy, SciPy, and Matplotlib (plus scikit-learn or cripser where a folder says so).
 

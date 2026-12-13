@@ -1,0 +1,375 @@
+{
+ "bench": {
+  "3|memory|role": {
+   "median_us": 0.27,
+   "p99_us": 0.44805999999999857
+  },
+  "3|memory|role+params": {
+   "median_us": 0.669,
+   "p99_us": 1.0750199999999994
+  },
+  "3|sqlite|role": {
+   "median_us": 3.306,
+   "p99_us": 5.186569999999987
+  },
+  "3|sqlite|role+params": {
+   "median_us": 8.51,
+   "p99_us": 14.86661999999968
+  },
+  "3|http|role": {
+   "median_us": 612.941,
+   "p99_us": 1009.3103399999999
+  },
+  "3|http|role+params": {
+   "median_us": 688.4855,
+   "p99_us": 1180.05781
+  },
+  "1000|memory|role": {
+   "median_us": 0.324,
+   "p99_us": 0.6551599999999962
+  },
+  "1000|memory|role+params": {
+   "median_us": 0.776,
+   "p99_us": 2.109049999999999
+  },
+  "1000|sqlite|role": {
+   "median_us": 3.657,
+   "p99_us": 7.2278299999999565
+  },
+  "1000|sqlite|role+params": {
+   "median_us": 9.5485,
+   "p99_us": 24.449469999999774
+  },
+  "1000|http|role": {
+   "median_us": 752.521,
+   "p99_us": 2485.5456599999993
+  },
+  "1000|http|role+params": {
+   "median_us": 688.303,
+   "p99_us": 1557.1987799999995
+  },
+  "100000|memory|role": {
+   "median_us": 1.1665,
+   "p99_us": 2.4794999999999883
+  },
+  "100000|memory|role+params": {
+   "median_us": 2.3595,
+   "p99_us": 4.859039999999999
+  },
+  "100000|sqlite|role": {
+   "median_us": 5.577,
+   "p99_us": 29.045849999999838
+  },
+  "100000|sqlite|role+params": {
+   "median_us": 14.7025,
+   "p99_us": 61.38843999999959
+  },
+  "100000|http|role": {
+   "median_us": 770.408,
+   "p99_us": 1103.2667999999999
+  },
+  "100000|http|role+params": {
+   "median_us": 612.085,
+   "p99_us": 1200.0457399999993
+  }
+ },
+ "sim": {
+  "rare (30 days)|fail-closed|ttl=0": {
+   "legit_total": 730357.8,
+   "legit_denied": 320.4,
+   "forbidden_total": 599.6,
+   "forbidden_run": 0.0,
+   "forbidden_run_attacker_outage": 0.0,
+   "outage_share": 0.0004543083258836696,
+   "legit_denied_share": 0.00043868909183964345,
+   "forbidden_run_share": 0.0,
+   "forbidden_run_share_attacker_outage": 0.0
+  },
+  "rare (30 days)|fail-open|ttl=0": {
+   "legit_total": 730357.8,
+   "legit_denied": 0.0,
+   "forbidden_total": 599.6,
+   "forbidden_run": 0.0,
+   "forbidden_run_attacker_outage": 599.6,
+   "outage_share": 0.0004543083258836696,
+   "legit_denied_share": 0.0,
+   "forbidden_run_share": 0.0,
+   "forbidden_run_share_attacker_outage": 1.0
+  },
+  "rare (30 days)|cache|ttl=60": {
+   "legit_total": 730357.8,
+   "legit_denied": 320.4,
+   "forbidden_total": 599.6,
+   "forbidden_run": 0.0,
+   "forbidden_run_attacker_outage": 0.0,
+   "outage_share": 0.0004543083258836696,
+   "legit_denied_share": 0.00043868909183964345,
+   "forbidden_run_share": 0.0,
+   "forbidden_run_share_attacker_outage": 0.0
+  },
+  "rare (30 days)|cache|ttl=600": {
+   "legit_total": 730357.8,
+   "legit_denied": 318.4,
+   "forbidden_total": 599.6,
+   "forbidden_run": 0.4,
+   "forbidden_run_attacker_outage": 0.4,
+   "outage_share": 0.0004543083258836696,
+   "legit_denied_share": 0.00043595070799545095,
+   "forbidden_run_share": 0.0006671114076050701,
+   "forbidden_run_share_attacker_outage": 0.0006671114076050701
+  },
+  "rare (30 days)|cache|ttl=3600": {
+   "legit_total": 730357.8,
+   "legit_denied": 290.6,
+   "forbidden_total": 599.6,
+   "forbidden_run": 13.6,
+   "forbidden_run_attacker_outage": 13.6,
+   "outage_share": 0.0004543083258836696,
+   "legit_denied_share": 0.0003978871725611748,
+   "forbidden_run_share": 0.02268178785857238,
+   "forbidden_run_share_attacker_outage": 0.02268178785857238
+  },
+  "rare (30 days)|cache|ttl=86400": {
+   "legit_total": 730357.8,
+   "legit_denied": 75.8,
+   "forbidden_total": 599.6,
+   "forbidden_run": 582.6,
+   "forbidden_run_attacker_outage": 582.6,
+   "outage_share": 0.0004543083258836696,
+   "legit_denied_share": 0.00010378474769489693,
+   "forbidden_run_share": 0.9716477651767845,
+   "forbidden_run_share_attacker_outage": 0.9716477651767845
+  },
+  "rare (30 days)|cache-stale-if-error|ttl=60": {
+   "legit_total": 730357.8,
+   "legit_denied": 18.2,
+   "forbidden_total": 599.6,
+   "forbidden_run": 0.0,
+   "forbidden_run_attacker_outage": 582.6,
+   "outage_share": 0.0004543083258836696,
+   "legit_denied_share": 2.4919292982152035e-05,
+   "forbidden_run_share": 0.0,
+   "forbidden_run_share_attacker_outage": 0.9716477651767845
+  },
+  "rare (30 days)|cache-stale-if-error|ttl=600": {
+   "legit_total": 730357.8,
+   "legit_denied": 18.2,
+   "forbidden_total": 599.6,
+   "forbidden_run": 0.4,
+   "forbidden_run_attacker_outage": 582.6,
+   "outage_share": 0.0004543083258836696,
+   "legit_denied_share": 2.4919292982152035e-05,
+   "forbidden_run_share": 0.0006671114076050701,
+   "forbidden_run_share_attacker_outage": 0.9716477651767845
+  },
+  "rare (30 days)|tiered|ttl=60": {
+   "legit_total": 730357.8,
+   "legit_denied": 93.0,
+   "forbidden_total": 599.6,
+   "forbidden_run": 0.0,
+   "forbidden_run_attacker_outage": 0.0,
+   "outage_share": 0.0004543083258836696,
+   "legit_denied_share": 0.0001273348487549527,
+   "forbidden_run_share": 0.0,
+   "forbidden_run_share_attacker_outage": 0.0
+  },
+  "weekly|fail-closed|ttl=0": {
+   "legit_total": 730030.4,
+   "legit_denied": 1358.2,
+   "forbidden_total": 576.0,
+   "forbidden_run": 0.0,
+   "forbidden_run_attacker_outage": 0.0,
+   "outage_share": 0.0018651934148907951,
+   "legit_denied_share": 0.0018604704680791374,
+   "forbidden_run_share": 0.0,
+   "forbidden_run_share_attacker_outage": 0.0
+  },
+  "weekly|fail-open|ttl=0": {
+   "legit_total": 730030.4,
+   "legit_denied": 0.0,
+   "forbidden_total": 576.0,
+   "forbidden_run": 1.2,
+   "forbidden_run_attacker_outage": 576.0,
+   "outage_share": 0.0018651934148907951,
+   "legit_denied_share": 0.0,
+   "forbidden_run_share": 0.0020833333333333333,
+   "forbidden_run_share_attacker_outage": 1.0
+  },
+  "weekly|cache|ttl=60": {
+   "legit_total": 730030.4,
+   "legit_denied": 1358.2,
+   "forbidden_total": 576.0,
+   "forbidden_run": 0.0,
+   "forbidden_run_attacker_outage": 0.0,
+   "outage_share": 0.0018651934148907951,
+   "legit_denied_share": 0.0018604704680791374,
+   "forbidden_run_share": 0.0,
+   "forbidden_run_share_attacker_outage": 0.0
+  },
+  "weekly|cache|ttl=600": {
+   "legit_total": 730030.4,
+   "legit_denied": 1352.6,
+   "forbidden_total": 576.0,
+   "forbidden_run": 0.4,
+   "forbidden_run_attacker_outage": 0.4,
+   "outage_share": 0.0018651934148907951,
+   "legit_denied_share": 0.001852799554648683,
+   "forbidden_run_share": 0.0006944444444444445,
+   "forbidden_run_share_attacker_outage": 0.0006944444444444445
+  },
+  "weekly|cache|ttl=3600": {
+   "legit_total": 730030.4,
+   "legit_denied": 1229.0,
+   "forbidden_total": 576.0,
+   "forbidden_run": 12.8,
+   "forbidden_run_attacker_outage": 12.8,
+   "outage_share": 0.0018651934148907951,
+   "legit_denied_share": 0.0016834915367907966,
+   "forbidden_run_share": 0.022222222222222223,
+   "forbidden_run_share_attacker_outage": 0.022222222222222223
+  },
+  "weekly|cache|ttl=86400": {
+   "legit_total": 730030.4,
+   "legit_denied": 315.6,
+   "forbidden_total": 576.0,
+   "forbidden_run": 565.0,
+   "forbidden_run_attacker_outage": 565.0,
+   "outage_share": 0.0018651934148907951,
+   "legit_denied_share": 0.0004323107640448946,
+   "forbidden_run_share": 0.9809027777777778,
+   "forbidden_run_share_attacker_outage": 0.9809027777777778
+  },
+  "weekly|cache-stale-if-error|ttl=60": {
+   "legit_total": 730030.4,
+   "legit_denied": 58.0,
+   "forbidden_total": 576.0,
+   "forbidden_run": 0.6,
+   "forbidden_run_attacker_outage": 565.0,
+   "outage_share": 0.0018651934148907951,
+   "legit_denied_share": 7.944874624399203e-05,
+   "forbidden_run_share": 0.0010416666666666667,
+   "forbidden_run_share_attacker_outage": 0.9809027777777778
+  },
+  "weekly|cache-stale-if-error|ttl=600": {
+   "legit_total": 730030.4,
+   "legit_denied": 58.0,
+   "forbidden_total": 576.0,
+   "forbidden_run": 1.0,
+   "forbidden_run_attacker_outage": 565.0,
+   "outage_share": 0.0018651934148907951,
+   "legit_denied_share": 7.944874624399203e-05,
+   "forbidden_run_share": 0.001736111111111111,
+   "forbidden_run_share_attacker_outage": 0.9809027777777778
+  },
+  "weekly|tiered|ttl=60": {
+   "legit_total": 730030.4,
+   "legit_denied": 411.8,
+   "forbidden_total": 576.0,
+   "forbidden_run": 0.0,
+   "forbidden_run_attacker_outage": 0.0,
+   "outage_share": 0.0018651934148907951,
+   "legit_denied_share": 0.0005640860983323435,
+   "forbidden_run_share": 0.0,
+   "forbidden_run_share_attacker_outage": 0.0
+  },
+  "daily|fail-closed|ttl=0": {
+   "legit_total": 730303.2,
+   "legit_denied": 9917.8,
+   "forbidden_total": 593.8,
+   "forbidden_run": 0.0,
+   "forbidden_run_attacker_outage": 0.0,
+   "outage_share": 0.013581049162434803,
+   "legit_denied_share": 0.013580386885885205,
+   "forbidden_run_share": 0.0,
+   "forbidden_run_share_attacker_outage": 0.0
+  },
+  "daily|fail-open|ttl=0": {
+   "legit_total": 730303.2,
+   "legit_denied": 0.0,
+   "forbidden_total": 593.8,
+   "forbidden_run": 8.6,
+   "forbidden_run_attacker_outage": 593.8,
+   "outage_share": 0.013581049162434803,
+   "legit_denied_share": 0.0,
+   "forbidden_run_share": 0.014482990906028967,
+   "forbidden_run_share_attacker_outage": 1.0
+  },
+  "daily|cache|ttl=60": {
+   "legit_total": 730303.2,
+   "legit_denied": 9917.4,
+   "forbidden_total": 593.8,
+   "forbidden_run": 0.0,
+   "forbidden_run_attacker_outage": 0.0,
+   "outage_share": 0.013581049162434803,
+   "legit_denied_share": 0.013579839168170153,
+   "forbidden_run_share": 0.0,
+   "forbidden_run_share_attacker_outage": 0.0
+  },
+  "daily|cache|ttl=600": {
+   "legit_total": 730303.2,
+   "legit_denied": 9866.2,
+   "forbidden_total": 593.8,
+   "forbidden_run": 0.4,
+   "forbidden_run_attacker_outage": 0.4,
+   "outage_share": 0.013581049162434803,
+   "legit_denied_share": 0.013509731300643351,
+   "forbidden_run_share": 0.0006736274840013473,
+   "forbidden_run_share_attacker_outage": 0.0006736274840013473
+  },
+  "daily|cache|ttl=3600": {
+   "legit_total": 730303.2,
+   "legit_denied": 8991.4,
+   "forbidden_total": 593.8,
+   "forbidden_run": 13.8,
+   "forbidden_run_attacker_outage": 13.8,
+   "outage_share": 0.013581049162434803,
+   "legit_denied_share": 0.012311872657822121,
+   "forbidden_run_share": 0.023240148198046484,
+   "forbidden_run_share_attacker_outage": 0.023240148198046484
+  },
+  "daily|cache|ttl=86400": {
+   "legit_total": 730303.2,
+   "legit_denied": 2355.8,
+   "forbidden_total": 593.8,
+   "forbidden_run": 573.0,
+   "forbidden_run_attacker_outage": 573.0,
+   "outage_share": 0.013581049162434803,
+   "legit_denied_share": 0.003225783482805498,
+   "forbidden_run_share": 0.96497137083193,
+   "forbidden_run_share_attacker_outage": 0.96497137083193
+  },
+  "daily|cache-stale-if-error|ttl=60": {
+   "legit_total": 730303.2,
+   "legit_denied": 511.4,
+   "forbidden_total": 593.8,
+   "forbidden_run": 2.4,
+   "forbidden_run_attacker_outage": 573.0,
+   "outage_share": 0.013581049162434803,
+   "legit_denied_share": 0.0007002570986954459,
+   "forbidden_run_share": 0.0040417649040080834,
+   "forbidden_run_share_attacker_outage": 0.96497137083193
+  },
+  "daily|cache-stale-if-error|ttl=600": {
+   "legit_total": 730303.2,
+   "legit_denied": 511.6,
+   "forbidden_total": 593.8,
+   "forbidden_run": 2.8,
+   "forbidden_run_attacker_outage": 573.0,
+   "outage_share": 0.013581049162434803,
+   "legit_denied_share": 0.0007005309575529726,
+   "forbidden_run_share": 0.004715392388009431,
+   "forbidden_run_share_attacker_outage": 0.96497137083193
+  },
+  "daily|tiered|ttl=60": {
+   "legit_total": 730303.2,
+   "legit_denied": 3070.0,
+   "forbidden_total": 593.8,
+   "forbidden_run": 0.0,
+   "forbidden_run_attacker_outage": 0.0,
+   "outage_share": 0.013581049162434803,
+   "legit_denied_share": 0.004203733463032888,
+   "forbidden_run_share": 0.0,
+   "forbidden_run_share_attacker_outage": 0.0
+  }
+ }
+}

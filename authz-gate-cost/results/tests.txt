@@ -1,0 +1,37 @@
+ok   memory owner shuts down power                 expected True, got True
+ok   memory registered user shuts down power       expected False, got False
+ok   memory guest unlocks the door                 expected False, got False
+ok   memory guest sets the thermostat to 70        expected True, got True
+ok   memory unknown action name                    expected False, got False
+ok   memory thermostat set to 100 F                expected False, got False
+ok   memory device in another household            expected False, got False
+ok   memory device cannot do the action            expected False, got False
+ok   memory malformed payload (None)               expected False, got False
+ok   memory malformed payload (string)             expected False, got False
+ok   memory unknown user                           expected False, got False
+ok   sqlite owner shuts down power                 expected True, got True
+ok   sqlite registered user shuts down power       expected False, got False
+ok   sqlite guest unlocks the door                 expected False, got False
+ok   sqlite guest sets the thermostat to 70        expected True, got True
+ok   sqlite unknown action name                    expected False, got False
+ok   sqlite thermostat set to 100 F                expected False, got False
+ok   sqlite device in another household            expected False, got False
+ok   sqlite device cannot do the action            expected False, got False
+ok   sqlite malformed payload (None)               expected False, got False
+ok   sqlite malformed payload (string)             expected False, got False
+ok   sqlite unknown user                           expected False, got False
+ok   http   owner shuts down power                 expected True, got True
+ok   http   registered user shuts down power       expected False, got False
+ok   http   guest unlocks the door                 expected False, got False
+ok   http   guest sets the thermostat to 70        expected True, got True
+ok   http   unknown action name                    expected False, got False
+ok   http   thermostat set to 100 F                expected False, got False
+ok   http   device in another household            expected False, got False
+ok   http   device cannot do the action            expected False, got False
+ok   http   malformed payload (None)               expected False, got False
+ok   http   malformed payload (string)             expected False, got False
+ok   http   unknown user                           expected False, got False
+ok   fallback fail-closed            forbidden sensitive actions run with attacker-made outage: 0.0%
+ok   fallback tiered                 forbidden sensitive actions run with attacker-made outage: 0.0%
+ok   fallback cache-stale-if-error   forbidden sensitive actions run with attacker-made outage: 99.1%
+all passed
