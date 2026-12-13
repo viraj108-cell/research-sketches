@@ -26,6 +26,6 @@ Small simulations and measurements, each built around one question raised by a r
 | [void-stepcycle-kinetics](void-stepcycle-kinetics/) | Does a (3, 1) void step-cycle simulation of a CRN keep the original's probabilities, or only its reachable outcomes? | Luchsinger, Massie, Schweller, Tomai, Wylie, LNCS 2025 |
 | [ts-hash-binarize](ts-hash-binarize/) | What does sign binarization cost a vMF-trained time series hash, and what does the kappa downscaling change? | Perez, Garcia, Berry, Song, Gao, arXiv 2509.19625 |
 
-Everything here runs on a regular laptop with Python, NumPy, SciPy, and Matplotlib (plus scikit-learn or cripser where a folder says so).
+Everything here runs on a regular laptop with Python, NumPy, SciPy, and Matplotlib (plus scikit-learn, cripser, aeon or autograd where a folder says so).
 
 Built with AI assistance. For each project I chose the question, reviewed the code, and checked the results.
