@@ -24,6 +24,7 @@ Small simulations and measurements, each built around one question raised by a r
 | [vlm-nav-latency](vlm-nav-latency/) | How do command delay and query interval each affect a slow navigator steering a fast controller? | C. Y. Wang, MS thesis (UTRGV, 2026), and Wang et al., ICMLA 2026 |
 | [parallel-budget-search](parallel-budget-search/) | How does a parallel iteration-budget guarantee look in running time, and what schedule fits processors of unequal speed? | Bin Fu, arXiv 2607.28902 |
 | [void-stepcycle-kinetics](void-stepcycle-kinetics/) | Does a (3, 1) void step-cycle simulation of a CRN keep the original's probabilities, or only its reachable outcomes? | Luchsinger, Massie, Schweller, Tomai, Wylie, LNCS 2025 |
+| [ts-hash-binarize](ts-hash-binarize/) | What does sign binarization cost a vMF-trained time series hash, and what does the kappa downscaling change? | Perez, Garcia, Berry, Song, Gao, arXiv 2509.19625 |
 
 Everything here runs on a regular laptop with Python, NumPy, SciPy, and Matplotlib (plus scikit-learn or cripser where a folder says so).
 
