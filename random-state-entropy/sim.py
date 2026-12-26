@@ -12,7 +12,7 @@ Note: when n2 = m, a2 = 0 and the term a2 psi(a2) must be read as its limit, -1.
 
 This script
   1. checks the exact formula against Monte Carlo sampling at a few small sizes,
-  2. expands the formula for large m (asymptotic series of psi, done with SymPy; see README):
+  2. expands the formula for large m (asymptotic series of psi, done with SymPy):
         n2 > m (c2 > 1):  E[D] = limit + A2 / m^2 + O(1/m^4), with no 1/m term, where
             A2 = -5/(12 c2) - 1/(12 (c2 - 1)) - 1/(2 c1) - 1/(12 c1^2)
         n2 = m  (c2 = 1):  E[D] = limit - 1/(2m) - (5 c1^2 + 6 c1 + 1) / (12 c1^2 m^2) + O(1/m^4)
