@@ -1,14 +1,16 @@
-# What does a permission check cost a smart-home assistant?
+# Cost of a permission check in a smart-home assistant
 
-If an AI assistant controls your home, a prompt injection could make it unlock a door. One fix is a gate that checks the user's role right before an action runs. [Zaman et al.](https://arxiv.org/abs/2612.12274) showed the gate works. I wanted to know how slow it is, and what should happen when it can't reach its own policy database.
+A prompt injection can make a home assistant unlock a door. [Zaman et al.](https://arxiv.org/abs/2612.12274) put a gate in front of each action. The gate checks the role of the user. Their paper shows that the gate stops forbidden actions.
 
-I timed the gate with the policy in memory, in SQLite, and behind a local HTTP service. Then I simulated 100 homes for a year with the policy store going down now and then.
+This simulation measures two other things: the delay that the gate adds, and the effect of an outage in the policy store.
 
-## What I found
+## Delay
 
-The check is basically free. The slowest version (HTTP) took under 0.8 ms at the median. The paper's fastest full pipeline takes 447 ms.
+I timed the gate with the policy in memory, in SQLite, and behind a local HTTP service. HTTP was the slowest, with a median below 0.8 ms. The fastest full pipeline in the paper takes 447 ms.
 
-What the gate does during an outage matters a lot more. This is with an outage every day:
+## Outages
+
+I simulated 100 homes for one year. The table shows the results for one outage each day.
 
 | When the store is down | Real requests blocked | Forbidden actions let through | Same, if the person unplugs the internet first |
 |---|---|---|---|
@@ -17,15 +19,13 @@ What the gate does during an outage matters a lot more. This is with an outage e
 | Use old cached answers | 0.07% | 0.4% | 96% |
 | Old answers for the thermostat only | 0.42% | 0% | 0% |
 
-Old cached answers look great until someone who lost access unplugs the hub. Then 96% of what they try goes through. Using the cache only for low-risk things like the thermostat avoids that, and still blocks far fewer real requests than blocking everything.
+An old cached answer is a risk when a person loses access and then disconnects the hub. In that case, 96% of the forbidden requests pass. If only the thermostat uses the cache, no forbidden request passes, and the gate blocks 0.42% of real requests.
 
 ![results](results/gate.png)
 
-## Limits
+The homes, the requests and the outage rates are synthetic. The forbidden requests are only unlocks and shutdowns, so the last row is safe by design. I measured the times on a 2-core cloud machine, not on a home hub.
 
-The homes, requests and outage rates are made up. The forbidden attempts are only unlocks and shutdowns, so the last row is safe by design. Timings are from a 2-core cloud machine, not a home hub.
-
-## Run it
+## Run the code
 
 ```
 pip install numpy matplotlib

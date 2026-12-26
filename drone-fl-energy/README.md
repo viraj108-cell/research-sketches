@@ -1,14 +1,12 @@
-# When a drone's energy plan meets a changing signal
+# Drone energy plans when the signal changes
 
-Yao, Cal and Sun (IEEE IoT Journal 2025) plan how drones should train a shared model while using as little battery as possible. The plan uses the signal measured at the start of the round. Drones move, so the signal changes while they upload. I wanted to see how often the plan then misses its deadline, and what the cheapest fix is.
+Yao, Cal and Sun (IEEE IoT Journal 2025) calculate how drones can train a shared model with the least battery energy. The plan uses the signal at the start of the round. The drones then move, and the signal changes during the upload. This simulation measures how frequently the plan misses its deadline and what each repair costs.
 
-I simulated 10 drones with a 3 second deadline. If one drone is late, the whole round fails. The model is simpler than the paper's and I picked some of the settings myself.
+The simulation has 10 drones and a 3-second deadline. If one drone is late, the full round fails. The model is simpler than the model in the paper, and I selected some of the settings.
 
-## What I found
+## Cost of each repair
 
-With no spare time in the plan, every round failed.
-
-Each cell shows the extra energy, then the share of rounds that failed:
+A plan with no spare time failed in every round. Each cell shows the extra energy, then the percentage of rounds that failed.
 
 | Fix | Strong signal path | Medium | Weak |
 |---|---|---|---|
@@ -19,21 +17,19 @@ Each cell shows the extra energy, then the share of rounds that failed:
 | Adjust power, slightly wrong reading | +6%, 99.5% | +15%, 99.5% | +30%, 100% |
 | Adjust power and finish 10% early | +14%, 0.2% | +23%, 0.5% | +35%, 15% |
 
-Adjusting power as you go is the cheapest fix, but only if the signal reading is perfect. With a small error it fails almost every time. Leaving 10% spare time is simple and works when the signal is strong. When it's weaker you need both.
+If the signal reading is perfect and the signal path is strong, power adjustment costs the least energy. With a small error in the reading, power adjustment fails in 99.5% of rounds or more. A plan that ends 10% early works when the signal path is strong. If the signal path is weaker, use both.
 
-Most of the energy saving in the plan (about 74%) comes from picking the right CPU speed. Splitting the bandwidth cleverly adds about 1.4%.
+The CPU speed gives approximately 74% of the energy savings in the plan. The bandwidth split gives approximately 1.4%.
 
 ![Experiment 2 trade-off](results/exp2_tradeoff.png)
 
-## Limits
+The signal changes at random and does not follow a real flight path. The method is not the exact method of the paper.
 
-The signal changes at random and isn't tied to a real flight path. This isn't the paper's exact method.
-
-## Run it
+## Run the code
 
 ```
 pip install numpy scipy matplotlib
 python sim.py
 ```
 
-About 30 seconds on a laptop. Output goes to `results/`.
+The run takes approximately 30 seconds on a laptop. The output goes to `results/`.

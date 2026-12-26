@@ -1,12 +1,12 @@
-# Getting past an outlier filter in federated learning
+# Attacks inside the outlier limits of FedECPA
 
-FedECPA (Olapojoye, Salman, Baza and Alshehri, Sensors 2025) protects federated learning by throwing out client weights that look like outliers. I wanted to know what an attacker can do by staying just inside the limits, and how much honest data the filter throws away.
+FedECPA (Olapojoye, Salman, Baza and Alshehri, Sensors 2025) protects federated learning. It removes client weights that are outliers. I tested an attacker that stays inside the limits, and I measured how much honest data the filter removes.
 
-I trained a small network on scikit-learn's digits with 20 clients, 2 of them attackers. The paper doesn't say exactly how per-weight checks turn into dropping a client. Dropping a client for any single outlier threw out everyone, so I filtered weight by weight instead.
+I trained a small network on the scikit-learn digits with 20 clients. Two of the clients are attackers. The paper does not say exactly how a check on one weight removes a client. When I removed a client for one outlier, the filter removed all the clients. I thus filtered each weight separately.
 
-## What I found
+## Accuracy with two digit classes for each client
 
-Final accuracy when each client only has two digit classes, the hardest split:
+This is the most difficult data split.
 
 | | Plain averaging | With the filter |
 |---|---|---|
@@ -15,19 +15,17 @@ Final accuracy when each client only has two digit classes, the hardest split:
 | Careful attacker, own data only | 36.8% | 65.3% |
 | Careful attacker who sees the honest weights | 84.5% | 40.0% |
 
-The filter does stop the scaling attack, like the paper says. It also costs 8 points when nobody is attacking, because honest clients with unusual data look like outliers. When every client had similar data, that cost was tiny.
+The filter stops the scaling attack, as the paper says. It also decreases accuracy by 8 points when there is no attack, because honest clients with unusual data look like outliers. When all clients had similar data, the decrease was very small.
 
-An attacker who knows the honest weights can sit right at the edge and do real damage. That's a worst-case assumption, and with only their own data the attack is much weaker. Multi-Krum, which judges whole updates, held 91% against the own-data attack.
+An attacker that knows the honest weights can stay at the edge of the limits. That is a worst-case assumption. An attacker with only its own data does much less damage. Multi-Krum examines full updates, and it kept 91% accuracy against the own-data attack.
 
-Widening the limits helps with no attack and hurts under attack.
+Wider limits increase accuracy without an attack and decrease it during an attack.
 
 ![results](results/fences.png)
 
-## Limits
+The model, the dataset and the number of clients are much smaller than in the paper. The separate filter for each weight is my interpretation of an unclear step, and the code of the authors can be different. I did not include the blockchain part.
 
-The model, dataset and client count are much smaller than the paper's. The weight-by-weight filter is my reading of an unclear step, and the authors' code may do it differently. I left out the blockchain part.
-
-## Run it
+## Run the code
 
 ```
 pip install numpy scikit-learn matplotlib

@@ -1,12 +1,17 @@
-# How much data does it take to break an XOR PUF?
+# Training data necessary to break an XOR PUF
 
-A PUF is a chip that answers challenges in its own unique way, a bit like a fingerprint. An attacker who collects enough answers can train a model to copy it. Yu Zhuang's group makes this harder by giving each part of the chip a different challenge ([Li et al., 2022](https://arxiv.org/abs/2206.01314) and [Li and Zhuang, 2024](https://arxiv.org/abs/2409.17902)). I wanted to see how much that helps in a simple simulation.
+A PUF is a chip that gives its own unique answer to each challenge. An attacker who collects sufficient answers can train a model that copies the chip. The group of Yu Zhuang gives each part of the chip a different challenge to prevent this ([Li et al., 2022](https://arxiv.org/abs/2206.01314) and [Li and Zhuang, 2024](https://arxiv.org/abs/2409.17902)). This simulation measures how much that helps.
 
-I tried four setups: the same challenge for every part, some bits flipped per part, the bits shuffled per part, and a separate challenge for each part.
+I tested four designs:
 
-## What I found
+- the same challenge for each part
+- some bits inverted for each part
+- the bits shuffled for each part
+- a separate challenge for each part
 
-These are the challenge-answer pairs needed to reach 95% accuracy with k parts. I only tried set sizes from 2,000 to 400,000, so they're rough.
+## Challenge-answer pairs for 95% accuracy
+
+The chip has k parts. I tried set sizes from 2,000 to 400,000 only, so these numbers are approximate.
 
 | k | Same, neural net | Shuffled, neural net | Same, regression | Shuffled, regression | Separate, regression |
 |---|---|---|---|---|---|
@@ -15,23 +20,23 @@ These are the challenge-answer pairs needed to reach 95% accuracy with k parts. 
 | 4 | 100,000 | not broken | 20,000 | 50,000 | 50,000 |
 | 5 | not run | not run | 100,000 | not broken | not broken |
 
-Different challenges do help, and they help more with more parts. Shuffling one challenge did as well as separate challenges here, and it needs a much smaller input.
+Different challenges make the attack more difficult, and the effect increases with k. A shuffled challenge was as good as separate challenges here, and it needs a much smaller input.
 
-Flipping bits does nothing. The math works out to an ordinary XOR PUF with different weights.
+Inverted bits have no effect. That design is mathematically equal to an ordinary XOR PUF with different weights.
 
-The attack matters too. On the ordinary design the neural net needed 2 to 10 times more data than regression, so "secure" depends on what you attacked it with.
-
-Adding parts also makes the chip less reliable. At medium noise, 2.2% of answers change between two tries with one part, and 11.7% with six.
+The type of attack also changes the result. On the ordinary design, the neural net needed 2 to 10 times more data than regression.
 
 ![CRPs needed](results/crps_needed.png)
 
+## Reliability
+
+More parts make the chip less reliable. At medium noise, 2.2% of the answers change between two tries with one part, and 11.7% change with six parts.
+
 ![Reliability](results/reliability.png)
 
-## Limits
+All the chips are simulated, and temperature and voltage do not change. I used three chips for each setting. "Not broken" applies only to these simple attacks with 400,000 pairs at most. Stronger attacks need less data.
 
-It's all simulated, with no real chips and no temperature or voltage changes. Three chips per setting, at most 400,000 pairs and simple attacks. "Not broken" means not broken by these attacks. Stronger ones would need less data.
-
-## Run it
+## Run the code
 
 ```
 pip install numpy scipy scikit-learn matplotlib

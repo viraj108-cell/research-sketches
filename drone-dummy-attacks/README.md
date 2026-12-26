@@ -1,12 +1,17 @@
-# Can a server still find you among drone-made fake locations?
+# Two attacks on drone-made dummy locations
 
-In SkyDummy (Kadali, Lim, Newaz, Chae and Lee, IEEE MASS 2024), a user hides their location by sending it along with fakes, some of them made by a small drone nearby. The paper measures how spread out the fakes are. It doesn't test an actual attack, so I tried two.
+In SkyDummy (Kadali, Lim, Newaz, Chae and Lee, IEEE MASS 2024), a user sends the real location together with fake locations. A small drone near the user makes some of the fakes. The paper measures how far apart the fakes are, but it does not test an attack.
 
-The first guesses that the real location is the one in the middle. The second looks across 40 queries for the path that moves at walking speed. I rebuilt the paper's three strategies from its description and added three of my own.
+I tested two attacks:
 
-## What I found
+- The middle attack selects the location nearest to the center.
+- The path attack examines 40 queries and finds the path that moves at walking speed.
 
-Each query has 6 locations, so a blind guess is right 16.7% of the time.
+I built the three strategies of the paper from its description and added three of my own.
+
+## Results
+
+Each query has 6 locations, so a random guess is correct 16.7% of the time. The table shows how frequently each attack finds the user.
 
 | Strategy | Middle guess | Walking path |
 |---|---|---|
@@ -17,23 +22,21 @@ Each query has 6 locations, so a blind guess is right 16.7% of the time.
 | Fake walkers mixed with normal fakes (mine) | 13% | 79% |
 | Fake walkers only (mine) | 17% | 15% |
 
-Rand and Dist fall to the path attack because the fakes are new every time. The user is the only one who moves like a person. The attack doesn't even need to know your walking speed.
+Rand and Dist make new fakes for each query. Only the user moves like a person, so the path attack finds the user. The attack does not need the walking speed of the user.
 
-Lazy holds up, but not because of where it puts the fakes. Its drone waits about 19 seconds before sending, so the timestamps no longer match the locations. When I removed that mismatch, the attack worked 82% of the time.
+Lazy resists the path attack because its drone waits approximately 19 seconds before it sends. The timestamps then do not agree with the locations. When I removed the delay error, the attack was correct 82% of the time.
 
-Fakes that walk like people also work, but only when sent alone, and they end up spread over about 15 hectares.
+Fake walkers resist the path attack only when no other type of fake is present. Their locations cover approximately 15 hectares.
 
 ![Attacks vs k](results/attacks_vs_k.png)
 
-## Limits
+These are simplified versions of the strategies. Both attacks are simple, and neither one corrects for the delay in Lazy. The simulation has one user, who walks at random on open ground without streets.
 
-These are my simplified versions of the strategies. Both attacks are simple, and I didn't try one that accounts for Lazy's delay. It's one user walking randomly on open ground, with no streets.
-
-## Run it
+## Run the code
 
 ```
 pip install numpy scipy matplotlib
 python sim.py
 ```
 
-About 4 minutes on a laptop. Output goes to `results/`.
+The run takes approximately 4 minutes on a laptop. The output goes to `results/`.

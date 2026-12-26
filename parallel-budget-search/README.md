@@ -1,12 +1,12 @@
-# Guessing an iteration budget with parallel processors
+# Parallel search for an iteration budget
 
-Some training methods need the number of steps fixed in advance. [Bin Fu](https://arxiv.org/abs/2607.28902) gets around that by having several processors try growing budgets, so one of them hits a good budget without much waste. I checked how this looks in real running time, and what to do when the processors aren't equally fast.
+Some training methods need the number of steps before training starts. In the method of [Bin Fu](https://arxiv.org/abs/2607.28902), many processors try budgets that increase, and one of them finds a sufficient budget with little waste. I measured the method in real time and tested processors with different speeds.
 
-## What I found
+Whole-number budgets increased the worst case by 0.74% at most. That occurred only with 16 processors and very small budgets.
 
-Rounding budgets to whole numbers barely matters. The worst case went up by 0.74%, and only with 16 processors and tiny budgets.
+## Time on logistic regression with SGD
 
-I tried it on logistic regression with SGD. Time is relative to one run that already knew the right budget:
+The times are relative to one run that already has the correct budget.
 
 | Processors | Time to first success | Total work |
 |---|---|---|
@@ -16,9 +16,11 @@ I tried it on logistic regression with SGD. Time is relative to one run that alr
 | 8 | 1.20 | 9.0 |
 | 16 | 1.20 | 17.0 |
 
-Two processors were slower than one here. This problem goes from almost never working to always working over a small range of budgets, so it matters a lot which budgets happen to get tried.
+Two processors were slower than one. On this problem, a small change in the budget changes the result from almost no success to constant success. The exact budgets in the schedule thus have a large effect.
 
-For uneven speeds I worked out a schedule that takes speed into account. Its worst case is the paper's constant divided by the geometric mean of the speeds. These are worst-case ratios for 8 processors, lower is better:
+## Processors with different speeds
+
+I calculated a schedule that uses the speed of each processor. Its worst case is the constant in the paper divided by the geometric mean of the speeds. The table shows worst-case ratios for 8 processors. A lower ratio is better.
 
 | Speeds | Paper's schedule | Paper's schedule, slow ones dropped | Mine |
 |---|---|---|---|
@@ -27,15 +29,13 @@ For uneven speeds I worked out a schedule that takes speed into account. Its wor
 | Two at half speed | 2.56 | 1.61 | 1.61 |
 | All different | 2.95 | 2.60 | 2.23 |
 
-If one or two are slow, just drop them. The new schedule only helps when all the speeds differ. The paper's guarantee counts steps, not seconds, so this is an extension and not a test of the theorem.
+If one or two processors are slow, do not use them. The new schedule is better only when all the speeds are different. The guarantee in the paper counts steps, not seconds, so this work extends the theorem and does not test it.
 
 ![results](results/budget.png)
 
-## Limits
+I tested one synthetic problem. For more than 2 processors, I simulated the runs from measured step times. I have no proof that my schedule is the best one.
 
-It's one synthetic problem. Runs with more than 2 processors are simulated from measured step times. I haven't proved my schedule is the best possible.
-
-## Run it
+## Run the code
 
 ```
 pip install numpy matplotlib

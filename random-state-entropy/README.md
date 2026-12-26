@@ -1,22 +1,20 @@
-# How fast does the average relative entropy settle down?
+# Convergence rate of the average relative entropy
 
-[Lu Wei](https://arxiv.org/abs/2509.21846) found exact formulas for the average relative entropy between two random quantum states, and what they approach as the states get large. The paper says they get there quickly. I wanted to know how quickly.
+[Lu Wei](https://arxiv.org/abs/2509.21846) gives exact formulas for the average relative entropy between two random quantum states, and the limits for large states. The paper says that convergence is fast. I calculated the rate.
 
-I checked the exact formula with random samples at five small sizes, and it matched within two standard errors each time. Then I expanded it for large dimension m and compared that with the exact values up to m = 4,096. Here c₁ = n₁/m and c₂ = n₂/m, where n₁ and n₂ are the environment sizes.
+I compared the exact formula with random samples at five small sizes. Each result agreed within two standard errors. I then expanded the formula for large dimension m and compared it with exact values up to m = 4,096. In the formulas, c₁ = n₁/m and c₂ = n₂/m, where n₁ and n₂ are the environment sizes.
 
-## What I found
+## The rate depends on c₂
 
-It depends on whether the second state's environment is bigger than the state itself.
-
-If it is (c₂ > 1), there's no 1/m term and the gap shrinks like 1/m²:
+If c₂ > 1, there is no 1/m term, and the difference from the limit decreases as 1/m²:
 
 E[D] = limit + A₂/m² + O(1/m⁴), where A₂ = −5/(12c₂) − 1/(12(c₂ − 1)) − 1/(2c₁) − 1/(12c₁²)
 
-If they're the same size (c₂ = 1), it's slower:
+If c₂ = 1, convergence is slower:
 
 E[D] = limit − 1/(2m) − (5c₁² + 6c₁ + 1)/(12c₁²m²) + O(1/m⁴)
 
-When all the sizes are equal, this is exact: E[D] = 3/2 − 1/(2m) − 1/m².
+If all the sizes are equal, this formula is exact: E[D] = 3/2 − 1/(2m) − 1/m².
 
 | c₁, c₂ | Gap at m = 32 | Left after the correction |
 |---|---|---|
@@ -26,15 +24,13 @@ When all the sizes are equal, this is exact: E[D] = 3/2 − 1/(2m) − 1/m².
 | 2, 2 | −5.5 × 10⁻⁴ | 7.4 × 10⁻⁹ |
 | 1, 4 | −7.0 × 10⁻⁴ | 8.3 × 10⁻⁸ |
 
-One thing to watch if you code the exact formula: when n₂ = m, one term becomes 0 times infinity and has to be read as −1.
+If n₂ = m, one term in the exact formula becomes 0 times infinity. Use −1 for that term in code.
 
 ![Convergence](results/convergence.png)
 
-## Limits
+I examined only the Hilbert-Schmidt case (Proposition 1 and Corollary 1). I derived the expansion from the exact formula and did a numerical check. I did not write a formal proof of the error terms.
 
-I only did the Hilbert-Schmidt case (Proposition 1 and Corollary 1). I derived the expansion from the exact formula and checked it numerically. I haven't written a formal proof of the error terms.
-
-## Run it
+## Run the code
 
 ```
 pip install numpy mpmath matplotlib sympy
@@ -42,4 +38,4 @@ python derive.py   # the large-m expansion
 python sim.py      # Monte Carlo check and convergence
 ```
 
-About 3 minutes on a laptop. Output goes to `results/`.
+The run takes approximately 3 minutes on a laptop. The output goes to `results/`.

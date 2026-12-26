@@ -1,14 +1,14 @@
-# Slow robot navigator: is delay or update rate worse?
+# Delay and update rate in a slow robot navigator
 
-Chen Yuan Wang's master's thesis (UTRGV, 2026) and a paper with the same title (Wang et al., ICMLA 2026) use a vision-language model to steer a robot dog. Models like that are slow. I wanted to separate two problems: answers that arrive late, and answers that don't come often.
+The master's thesis of Chen Yuan Wang (UTRGV, 2026) uses a vision-language model to steer a robot dog. A paper with the same title (Wang et al., ICMLA 2026) does this too. Such models are slow, and that causes two problems: the answers arrive late, and there are few of them. This simulation measures each problem separately.
 
-There's no robot dog and no vision model here. It's a 2D robot in a room with obstacles, and a noisy planner plays the navigator. I've only read the thesis abstract, so the authors may have measured some of this already.
+It has no robot dog and no vision model. A 2D robot moves in a room with obstacles, and a planner with noise gives the commands. I read only the abstract of the thesis, so the authors possibly measured some of this already.
 
-## What I found
+## Delay is worse than a low update rate
 
-Delay is worse. With no delay and one question a second, the robot reached the goal 64% of the time. Adding 1 second of delay dropped that to 39%. Asking every 2 seconds instead dropped it to 46%. With 3 seconds of delay it never made it.
+With no delay and one question each second, the robot got to the goal 64% of the time. With 1 second of delay, this decreased to 39%. With one question every 2 seconds and no delay, it decreased to 46%. With 3 seconds of delay, the robot never got to the goal.
 
-When the commands were equally old on average, frequent late answers beat rare fresh ones:
+If the average age of the commands is the same, frequent late answers are better than rare new answers:
 
 | Average age | Frequent but late | Rare but fresh |
 |---|---|---|
@@ -16,17 +16,17 @@ When the commands were equally old on average, frequent late answers beat rare f
 | 1.5 s | 39% | 20% |
 | 2.5 s | 13% | 3% |
 
-Planning ahead helps a lot. If the navigator plans from where the robot will be when the answer arrives, success with 2 seconds of delay goes from 13% to 61%.
+## A plan for the future position helps
 
-Long delays also made the robot stop in the wrong place sometimes, but most failures were crashes.
+The navigator can plan from the position where the robot will be when the answer arrives. With 2 seconds of delay, this increased success from 13% to 61%.
+
+With long delays, the robot sometimes stopped in the wrong location, but most failures were crashes.
 
 ![results](results/latency.png)
 
-## Limits
+The robot always knows its exact position, so this plan looks better here than on a real robot. The planner makes new random errors each time, so frequent questions average them. A real model probably repeats its errors. Use the comparisons between settings, not the success rates.
 
-The robot always knows exactly where it is, which makes planning ahead look better than it would on real legs. The planner's mistakes are random each time, so asking often averages them out. A real model probably repeats its mistakes. Only the comparisons mean much, not the success rates themselves.
-
-## Run it
+## Run the code
 
 ```
 pip install numpy matplotlib

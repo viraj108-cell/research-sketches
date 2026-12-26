@@ -1,12 +1,12 @@
-# Predicting traffic jams at a robot swarm's nest
+# Delay prediction at the nest of a robot swarm
 
-When a robot swarm brings things back to one spot, the robots crowd each other. Gonzalez and Lu (IEEE IRCE 2025) study ways to route around that. I asked something smaller: if you only measure small swarms, can a simple formula predict the delay in big ones?
+Robots in a swarm get in the way of each other when they all return to one nest. Gonzalez and Lu (IEEE IRCE 2025) study paths that decrease this problem. I tested a smaller question: can a formula from small swarms predict the delay in large swarms?
 
-I only had the paper's abstract, so the simulation and the return paths are mine. The formula says each robot near the nest slows the others by a fixed amount. I fitted it on 10 to 40 robots and tested it up to 240.
+I read only the abstract of the paper, so the simulation and the return paths are my own. The formula says that each robot near the nest slows the other robots by a constant amount. I fitted it on 10 to 40 robots and tested it with up to 240 robots.
 
-## What I found
+## The formula works up to approximately 80 robots
 
-It works up to about twice the size it was fitted on, then guesses too low.
+Above that size, which is two times the largest fitted swarm, the predicted delay is too low.
 
 | Robots | Returns per minute | Close calls per return | Real delay | Predicted |
 |---|---|---|---|---|
@@ -16,23 +16,21 @@ It works up to about twice the size it was fitted on, then guesses too low.
 | 160 | 181.2 | 3.73 | 11.7 s | 11.2 s |
 | 240 | 251.1 | 6.90 | 15.0 s | 13.7 s |
 
-Close calls show up long before delay does. From 5 to 240 robots they went up more than 200 times, while delay went up 85%.
+Near misses increase before the delay increases. From 5 to 240 robots, near misses increased more than 200 times and the delay increased 85%.
 
-The nest never turned into a single line. Robots unload next to each other, and returns kept growing with the swarm.
+The nest did not become a single line. Robots unload next to each other, and the number of returns continued to increase with the swarm.
 
-My two smarter paths didn't help. Four entry points changed little, and a one-way ring made trips longer. The paper's versions also detect jams and reroute, and mine don't.
+I also tried two different return paths. Four entry points changed the delay very little, and a one-way ring made the trips longer. The paths in the paper also find traffic jams and change the route, and mine do not.
 
 ![Swarm results](results/swarm.png)
 
-## Limits
+This is a simple simulator, not ARGoS. The robots push apart without sensor noise, and the search is a random wait. "Close calls" are near misses, not collisions.
 
-This is my own simple simulator, not ARGoS. Robots push apart without sensor noise, and searching is just a random wait. "Close calls" are near misses, not real collisions.
-
-## Run it
+## Run the code
 
 ```
 pip install numpy matplotlib
 python sim.py
 ```
 
-About 5 minutes on a laptop. Output goes to `results/`.
+The run takes approximately 5 minutes on a laptop. The output goes to `results/`.

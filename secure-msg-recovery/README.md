@@ -1,12 +1,12 @@
-# Is that message lost, or just late?
+# Wait time before a receiver requests a missing message
 
-Gutierrez Carballo, Shin and Gomaa (ICSOFT 2026) designed connectors that recover when message security fails. I built a tiny connector of my own and broke messages on purpose, to see if the receiver asks for exactly the ones it needs. It isn't their design.
+Gutierrez Carballo, Shin and Gomaa (ICSOFT 2026) designed connectors that recover after a failure in message security. I built a small connector of my own and caused faults in the messages. It is not their design.
 
-Every message has a number and an HMAC tag. A bad tag means it was corrupted, a repeated number means a duplicate, and a gap means something is missing. When there's a gap, the receiver waits a bit in case the message is only slow, then asks for it again.
+Each message has a number and an HMAC tag. An incorrect tag shows corruption, a repeated number shows a duplicate, and a gap shows a missing message. When the receiver finds a gap, it waits, because the message can be slow. It then requests the message again.
 
-## What I found
+## A short wait causes unnecessary requests
 
-At 200 messages a second, it caught every message that needed a resend. The hard part is not asking for ones that were only late.
+At 200 messages each second, the receiver found every message that it had to request again. The table shows how many requests were necessary for each wait.
 
 | Wait | Resends that were needed | Wasted resends per 1,000 | Time to recover (95th percentile) |
 |---|---|---|---|
@@ -17,25 +17,23 @@ At 200 messages a second, it caught every message that needed a resend. The hard
 | 200 ms | 98% | 0.5 | 301 ms |
 | 400 ms | 100% | 0.1 | 501 ms |
 
-The wait has to cover the slowest normal delays, so the right number depends on your network. If the wait is too short, more traffic makes it worse. If it's long enough, traffic barely matters.
+The wait must be longer than the slowest usual delay, so the correct value depends on the network. If the wait is too short, more traffic causes more unnecessary requests. If the wait is sufficient, traffic has almost no effect.
 
-I also let the receiver learn its own wait. It did fine, but no better than a well-chosen fixed one. My guess is that it never sees the really late messages, because it has already given up on them.
+I also tested a receiver that sets its own wait. It was not better than a good fixed wait. A possible cause is that the receiver stops the wait before the slowest messages arrive, so it does not measure them.
 
-If the last message in a stream is dropped, nothing reveals the gap. You'd need a heartbeat for that.
+If the last message in a stream is lost, there is no gap to find. A heartbeat message is necessary for that case.
 
 ![Experiment 1](results/exp1_window.png)
 
 ![Experiment 2](results/exp2_rate.png)
 
-## Limits
+The simulation has one sender, one receiver, a hard-coded key and no real network. A message that is sent again always arrives. The test includes faults but no attacker.
 
-There's one sender, one receiver, a hard-coded key and no real network. Resends always arrive. It tests faults, not a real attacker.
-
-## Run it
+## Run the code
 
 ```
 pip install numpy matplotlib
 python sim.py
 ```
 
-About 30 seconds on a laptop. Output goes to `results/`.
+The run takes approximately 30 seconds on a laptop. The output goes to `results/`.

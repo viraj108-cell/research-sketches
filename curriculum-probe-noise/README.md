@@ -1,12 +1,12 @@
-# How many test problems does a GRPO curriculum need?
+# Probe noise in a GRPO curriculum
 
-[Pant, Tonmoy and Fu](https://arxiv.org/abs/2610.39056) train a model on easy problems first and move to harder ones. Every 100 steps they test it on 100 held-out problems per difficulty level and adjust the mix from the scores. Those scores are noisy. I wanted to know how much the noise throws off the controller, and whether fewer test problems would do.
+[Pant, Tonmoy and Fu](https://arxiv.org/abs/2610.39056) train a model on easy problems first and then on harder problems. Every 100 steps, a controller tests the model on 100 problems for each difficulty level. The controller uses the scores to set the mix. This simulation measures the effect of noise in those scores.
 
-I used the paper's controller, but the learner is a toy, not a language model. I tuned it so the fixed schedule ends near the paper's accuracies.
+The controller is the one in the paper. The learner is a toy, not a language model. I adjusted the toy until the fixed schedule ended near the accuracies in the paper.
 
-## What I found
+## The controller sees too much forgetting
 
-The controller thinks the model is forgetting when it isn't. It compares each score to the best score so far, and the best of several noisy scores is usually a lucky one.
+The controller compares each score with the best score so far. The best of many noisy scores is usually too high, so the controller reports a loss that did not occur.
 
 | Test problems per level | Forgetting it sees | Real forgetting |
 |---|---|---|
@@ -15,23 +15,23 @@ The controller thinks the model is forgetting when it isn't. It compares each sc
 | 25 | 0.132 | 0.011 |
 | 5 | 0.303 | 0.009 |
 
-This table uses new problems each time. The paper reuses the same 100, which helps if the model's answers to them stay stable. If 9 to 25% of answers flip between tests, the controller still sees 2.7 to 4.6 times the real forgetting.
+The table uses new problems for each test. The paper uses the same 100 problems again, which helps if the answers of the model are stable. If 9 to 25% of the answers change between tests, the controller sees 2.7 to 4.6 times the real forgetting.
 
-There's an easy fix that worked here: ignore any drop smaller than two standard errors. With that rule, even 25 problems per level gave almost the same easy/hard mix as perfect scores, at a quarter of the testing cost.
+## A threshold removes most of the error
 
-The decision about when to move to harder problems was much less affected.
+I told the controller to ignore a decrease smaller than two standard errors. With that rule, 25 problems for each level gave almost the same mix as perfect scores. The cost of the tests was one quarter of the original cost.
+
+Noise had much less effect on the decision to move to harder problems.
 
 ![Probe noise](results/probe_noise.png)
 
-## Limits
+The toy does not reproduce the main result of the paper. Plain GRPO is best in my version and was unstable in theirs. Use these results for the controller only, not to compare training methods. I do not know how frequently a real model changes its answers.
 
-The toy doesn't reproduce the paper's main result. In my version plain GRPO wins, and in the paper it was unstable. So this says something about the controller, not about which training method is better. I also don't know how often a real model's answers flip.
-
-## Run it
+## Run the code
 
 ```
 pip install numpy matplotlib
 python sim.py
 ```
 
-About 30 seconds on a laptop. Output goes to `results/`.
+The run takes approximately 30 seconds on a laptop. The output goes to `results/`.

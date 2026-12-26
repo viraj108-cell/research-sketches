@@ -1,12 +1,12 @@
-# What if your DNA tile concentrations are a bit off?
+# Effect of concentration errors on DNA tile lines
 
-[Bajaj, Fu and Schweller](https://arxiv.org/abs/2612.01022) show how to grow a line of tiles with a chosen average length N from very few tile types. It relies on exact concentrations. Section 7 asks what happens when they're off, so I tested that on their one-pad construction.
+[Bajaj, Fu and Schweller](https://arxiv.org/abs/2612.01022) show how to grow a line of tiles with a selected average length N from very few tile types. The method needs exact concentrations. Section 7 of the paper asks what occurs when the concentrations are not exact. I tested this on the one-pad construction.
 
-My code gives the paper's 13 entries for N = 100, and the average length comes out exactly N up to a billion.
+My code gives the same 13 entries as the paper for N = 100. The average length is exactly N for values up to one billion.
 
-## What I found
+## Worst-case errors
 
-If every concentration could be wrong in the worst direction, the average length moves a lot:
+The table shows the change in average length when each concentration is wrong in the worst direction.
 
 | Every entry within | N = 100 | N = 10,000 | N = 1,000,000 |
 |---|---|---|---|
@@ -14,19 +14,21 @@ If every concentration could be wrong in the worst direction, the average length
 | 2% | -7.0% to +7.7% | -18% to +22% | -27% to +37% |
 | 5% | -16% to +21% | -39% to +66% | -53% to +121% |
 
-Random errors mostly cancel out. With 1% random error, nearly every system stayed within 10% of the target. With 5%, it was 82% of them at N = 100 and 48% at a million.
+## Random and shared errors
 
-An error they all share doesn't cancel. If the tiles that move the line forward are all 2% short, lines come out 10.6% too long at N = 10,000.
+Most random errors cancel. With a 1% random error, almost all systems stayed within 10% of the target. With a 5% error, 82% of them did at N = 100 and 48% at N = 1,000,000.
 
-The bigger issue is that single lines vary a lot even with perfect concentrations. At N = 1,000 only 7.5% land within 10% of the target. The paper has a fix, which is joining many shorter blocks. With 64 blocks at N = 10,000, 59% land within 10%, and random errors still mostly cancel.
+A shared error does not cancel. If all the tiles that extend the line are 2% short, the lines are 10.6% too long at N = 10,000.
+
+## Variation between lines
+
+Single lines have very different lengths, even with perfect concentrations. At N = 1,000, only 7.5% of the lines are within 10% of the target. The paper corrects this with many shorter blocks. With 64 blocks at N = 10,000, 59% of the lines are within 10%, and most random errors continue to cancel.
 
 ![results](results/concentrations.png)
 
-## Limits
+I tested only the one-pad design. The worst cases have a numerical check but no proof. The concentrations stay constant here. In a laboratory, they change while the line grows.
 
-I only tested the one-pad design. The worst cases are checked numerically, not proved. Concentrations stay fixed here, and in a lab they'd drift as the line grows.
-
-## Run it
+## Run the code
 
 ```
 pip install numpy scipy matplotlib

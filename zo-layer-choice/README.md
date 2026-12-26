@@ -1,12 +1,10 @@
-# Is one layer enough when you train without gradients?
+# One-layer training without gradients
 
-Zeroth-order training updates a model using only forward passes, which saves memory. [Yu et al.](https://arxiv.org/abs/2606.05516) found that for large language models, training one early layer this way matches or beats training all of them. I don't have the hardware for a 7B model, so I checked the idea on a 30,000-parameter network.
+Zeroth-order training updates a model with forward passes only, which decreases memory use. [Yu et al.](https://arxiv.org/abs/2606.05516) trained large language models this way. They found that one early layer gives the same result as all the layers, or a better one. I do not have the hardware for a 7B model, so I tested this on a network with 30,000 parameters.
 
-I trained it on digits, rotated the images 90 degrees and added noise, then fine-tuned. All choices were made on validation data.
+I trained the network on digits. I then turned the images 90 degrees, added noise, and trained the network again on the new images. I used validation data for all the selections.
 
-## What I found
-
-One layer won here too, but only without gradients:
+## Accuracy on the new images
 
 | What I trained | No gradients | With gradients |
 |---|---|---|
@@ -16,19 +14,19 @@ One layer won here too, but only without gradients:
 | Block 5 or 6 | 74.4%, 72.7% | 83.1%, 79.6% |
 | Output layer only | 64.9% | 80.1% |
 
-With 4 times more steps the gap got smaller, 84% for everything against 88% for one layer.
+Without gradients, one layer was better than all the layers, as in the paper. With gradients, all the layers together were best. With 4 times more steps, the difference without gradients was smaller: 84% for all the layers and 88% for one layer.
 
-No single layer stood out. The paper picks its layer by looking for extreme activations, and my small network has none. I tried a simple formula to predict the best layer, and it didn't work.
+The paper selects its layer from extreme activations, and my small network has none. In my network, the best layers had similar results. I also tried a simple formula to predict the best layer, and it did not work.
 
-One layer also forgot more. By the time it caught up on the new task, it had kept 24 to 44% accuracy on the original digits, against 62 to 91% for training everything. It used much bigger learning rates, which could be the reason.
+## Accuracy on the original digits
+
+One layer forgot more of the first task. When it had the same accuracy on the new task, it kept 24 to 44% on the original digits. All the layers together kept 62 to 91%. The one-layer runs used much larger learning rates, which is a possible cause.
 
 ![results](results/zo_layers.png)
 
-## Limits
+A small network on digits is very different from a language model. The longer run has 3 seeds and only two of the setups. I measured only CPU time.
 
-A tiny network on digits is very far from a language model. The longer run covers 3 seeds and only two of the setups. I only measured CPU time.
-
-## Run it
+## Run the code
 
 ```
 pip install numpy scikit-learn scipy matplotlib

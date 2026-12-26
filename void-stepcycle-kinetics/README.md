@@ -1,33 +1,33 @@
-# Same outcomes, different odds in simulated chemistry
+# Reaction probabilities in void step-cycle systems
 
-Luchsinger, Massie, Schweller, Tomai and Wylie (LNCS 2025) show that a very limited kind of chemical system, one whose reactions only remove molecules, can simulate any chemical reaction network. They prove it can reach the same end states. I asked whether it also keeps the same probabilities. The paper never claims it does, so this isn't a flaw in it.
+Luchsinger, Massie, Schweller, Tomai and Wylie (LNCS 2025) study chemical systems where each reaction only removes molecules. They prove that these systems can simulate all chemical reaction networks and get to the same end states. I tested if the simulation also keeps the same probabilities. The paper does not claim this, so the result is not an error in the paper.
 
-I modeled each ten-step cycle by its result instead of coding every reaction. I also assumed all the selection reactions run at the same rate, since the paper doesn't use rates.
+I modeled each ten-step cycle by its result and did not write each reaction. The paper does not use rates, so I gave all the selection reactions the same rate.
 
-## What I found
+## The probabilities change
 
-It doesn't keep the odds. In normal chemistry, reactions with more molecules happen more often. In the simulation, every possible reaction is equally likely.
+In usual chemistry, a reaction with more molecules occurs more frequently. In the simulation, all possible reactions have equal probability.
 
-That's fine when the answer doesn't depend on order. A network that computes a maximum was right in all 300 runs.
+This has no effect when the answer does not depend on the order. A network that calculates a maximum was correct in all 300 runs.
 
-It's bad for approximate majority, where whichever species starts ahead should win. These are its chances when it starts at 60%:
+It has a large effect on approximate majority, where the species that starts with more molecules must win. The table shows how frequently that species wins when it starts at 60%.
 
 | Molecules | 20 | 50 | 100 | 200 |
 |---|---|---|---|---|
 | Normal chemistry | 82% | 92% | 98% | 99.8% |
 | Simulation | 66% | 66% | 66% | 66% |
 
-Normally the leader pulls ahead because there's more of it. With equal odds that pull is gone, and adding molecules doesn't help.
+In usual chemistry, the larger species gets an advantage from its quantity. With equal probabilities, there is no such advantage, and more molecules do not help.
 
-It's also slower. At 200 molecules it took about 10,800 reactions to finish, against 530. The cycles aren't the problem, at 1.02 to 1.23 per reaction. The system just wanders.
+## The simulation is slower
+
+At 200 molecules, it used approximately 10,800 reactions, and usual chemistry used 530. The cycles are not the cause, because each reaction uses only 1.02 to 1.23 of them. Without the advantage, the system moves at random.
 
 ![results](results/kinetics.png)
 
-## Limits
+I did not build each reaction of the paper. I tried two small networks and examined all the end states only for very small inputs.
 
-I haven't built the paper's reactions one by one. I tried two small networks and only checked every end state for very small inputs.
-
-## Run it
+## Run the code
 
 ```
 pip install numpy scipy matplotlib

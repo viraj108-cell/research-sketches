@@ -1,12 +1,10 @@
-# Fixing blocky artifacts in compressed scientific data
+# Time cost of artifact repair in compressed scientific data
 
-Fast compressors like cuSZ round values before compressing, which leaves flat steps in the data. Jiao et al. (IEEE IPDPS 2026) smooth those steps out afterwards while keeping a limit on the error. They name a GPU version as future work, so I wanted to know which part is slowest and would need the GPU first.
+Fast compressors such as cuSZ round the values before compression. This makes flat steps in the data. Jiao et al. (IEEE IPDPS 2026) smooth the steps after decompression and keep a limit on the error. They give a GPU version as future work, so I measured which part of the algorithm uses the most time.
 
-I rewrote their algorithm in 2D Python and ran it on synthetic fields, because I couldn't download their datasets.
+I wrote their algorithm again in 2D Python. I could not download their datasets, so I used synthetic fields.
 
-## What I found
-
-The two distance transforms take most of the time.
+## Two distance transforms use most of the time
 
 | Grid | Rounding step | Fix | Share spent in distance transforms |
 |---|---|---|---|
@@ -14,23 +12,25 @@ The two distance transforms take most of the time.
 | 1024 x 1024 | 10 ms | 520 ms | 85% |
 | 4096 x 4096 | 158 ms | 5.9 s | 84% |
 
-The steps are only a few pixels wide at most error bounds, so a distance transform that only looks at a small window might be enough. I haven't tried it.
+At most error bounds, the steps are only a few pixels wide. A distance transform with a small window is possibly sufficient. I did not try it.
 
-On quality, the fix behaved like the paper says. At the largest error bound it raised PSNR from 44.8 to 47.5 dB on the smooth field, and it never went past 1.9 times the bound. On rough data it lowered PSNR a little. A plain blur sometimes scores higher, but it breaks the error limit, on rough data by hundreds of times.
+## Quality
+
+The repair agrees with the paper. At the largest error bound, it increased PSNR from 44.8 to 47.5 dB on the smooth field. The error was never more than 1.9 times the bound. On rough data, the repair decreased PSNR a small amount.
+
+A plain blur sometimes gives a higher PSNR, but it breaks the error limit. On rough data, the blur error was hundreds of times the limit.
 
 ![Quality and cost](results/prequant.png)
 
 ![Example](results/example.png)
 
-## Limits
+I wrote this version from the paper and used synthetic fields. My code is serial Python and theirs is parallel, so the time in each part can be different in their code.
 
-This is my own version from reading the paper, on made-up fields. It's serial Python and theirs is parallel, so the time split could be different in their code.
-
-## Run it
+## Run the code
 
 ```
 pip install numpy scipy scikit-image matplotlib
 python sim.py
 ```
 
-About 90 seconds on a laptop. Output goes to `results/`.
+The run takes approximately 90 seconds on a laptop. The output goes to `results/`.

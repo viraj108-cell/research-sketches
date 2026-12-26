@@ -1,8 +1,8 @@
-# How many ground stations can one quantum-key drone serve?
+# Ground stations for one quantum-key drone
 
-In [Le, Tran and Mengel's paper](https://arxiv.org/abs/2611.14461), a drone makes a fresh quantum key with each ground station before every task, and it has to finish two stations in 35 seconds. I wanted to see what breaks as you add stations.
+In the system of [Le, Tran and Mengel](https://arxiv.org/abs/2611.14461), a drone makes a new quantum key with each ground station before each task. It must complete two stations in 35 seconds. This simulation adds more stations.
 
-I couldn't find the authors' scripts, so I rebuilt a simpler version. I fitted two timing values to the paper. Then I checked something I hadn't fitted, which is how the success rate falls as the optical signal gets weaker:
+I did not find the scripts of the authors, so I built a simpler version. I fitted two time values to the paper. I then compared a result that I did not fit: the success rate when the optical signal becomes weaker.
 
 | Extra loss | Paper | Mine |
 |---|---|---|
@@ -11,9 +11,9 @@ I couldn't find the authors' scripts, so I rebuilt a simpler version. I fitted t
 | 0.20 dB | 0.552 | 0.553 |
 | 0.25 dB | 0.0003 | 0.0001 |
 
-## What I found
+## Time for each round
 
-Each new station adds about 14 seconds if you serve them one at a time. If the drone starts the next key while the current task is still running, it's about 9. The time below is what 95% of finished rounds stay under:
+If the drone does one station at a time, each new station adds approximately 14 seconds. If the drone starts the next key during the current task, each station adds approximately 9 seconds. The times below include 95% of the completed rounds.
 
 | Stations | One at a time | Overlapped | Rounds finished, no retries |
 |---|---|---|---|
@@ -22,23 +22,23 @@ Each new station adds about 14 seconds if you serve them one at a time. If the d
 | 6 | 85.8 s | 58.9 s | 94.1% |
 | 8 | 114.4 s | 77.2 s | 92.3% |
 
-The paper's limit of five stations comes from never retrying. Each connection works 99% of the time, and that adds up. Retrying fixes it for a little extra time.
+The paper sets a limit of five stations because it does not try a connection again. Each connection works 99% of the time, so failures increase with each station. A second try removes the limit and adds a small amount of time.
 
-Retries use up authentication key, though. At 0.2 dB of extra loss, the stored key runs out within a few dozen rounds whether you retry or not, and faster if you do. At 0.25 dB retries don't help, because almost nothing gets through.
+## Authentication key
+
+Each new try uses authentication key. At 0.2 dB of extra loss, the stored key is empty after a few dozen rounds, with or without new tries. New tries empty it faster. At 0.25 dB, new tries do not help, because almost no signal gets through.
 
 ![Experiment 2](results/exp2_gateways.png)
 
 ![Experiment 3](results/exp3_loss_margin.png)
 
-## Limits
+The security check is simplified and does not include the decoy-state tests. All stations have the same loss, the drone does not move, and there is no battery model.
 
-The security check is simplified and leaves out the decoy-state tests. Every station has the same loss, the drone doesn't move, and battery isn't modeled.
-
-## Run it
+## Run the code
 
 ```
 pip install numpy scipy matplotlib
 python sim.py
 ```
 
-About 10 seconds on a laptop. Output goes to `results/`.
+The run takes approximately 10 seconds on a laptop. The output goes to `results/`.

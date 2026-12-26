@@ -1,16 +1,16 @@
-# What do you lose turning a time series into bits?
+# Information loss in binary codes for time series
 
-[Perez, Garcia, Berry, Song and Gao](https://arxiv.org/abs/2509.19625) train a model that turns a time series into a short binary code, so similar ones can be found fast. The last step keeps only the sign of each number. I looked at how much that costs, and at what their alpha setting really does.
+[Perez, Garcia, Berry, Song and Gao](https://arxiv.org/abs/2509.19625) train a model that changes a time series into a short binary code for fast search. The last step keeps only the sign of each number. I measured the cost of that step and the effect of the alpha setting.
 
-I used a small CPU version, with fixed MiniRocket features and a linear layer in place of their ResNet, on two small datasets. My scores can't be compared to the paper's.
+I used a small CPU version on two small datasets. It has fixed MiniRocket features and a linear layer in place of the ResNet. Do not compare my scores with the scores in the paper.
 
-## What I found
+## A larger alpha gave better search
 
-Bigger alpha was better at every code length I tried. With 32 bits, going from 1 to 8 raised search quality (mAP) from 0.66 to 0.84 on JapaneseVowels and from 0.41 to 0.55 on PickupGestureWiimoteZ.
+This was true at each code length. With 32 bits, a change in alpha from 1 to 8 increased the search quality (mAP) on both datasets. It went from 0.66 to 0.84 on JapaneseVowels and from 0.41 to 0.55 on PickupGestureWiimoteZ.
 
-I expected alpha to push values away from zero, so fewer signs would be close calls. It doesn't. The values stayed about as close to zero as random ones.
+I expected a larger alpha to move the values away from zero, but it did not. The values stayed approximately as near to zero as random values.
 
-Giving each class its own concentration (kappa) didn't matter much either:
+A separate concentration (kappa) for each class had only a small effect:
 
 | 32 bits | JapaneseVowels | PickupGesture |
 |---|---|---|
@@ -19,17 +19,17 @@ Giving each class its own concentration (kappa) didn't matter much either:
 | One shared kappa, alpha 8 | 0.83 | 0.52 |
 | Fixed kappa of 16 | 0.76 | 0.56 |
 
-My guess is that alpha controls how fast kappa grows during training. I haven't tested that directly.
+Alpha possibly controls how fast kappa increases during training. I did not test this.
 
-A little noise (10%) flipped about 7% of the bits on the first dataset and 25 to 39% on the second.
+## Noise
+
+Noise of 10% changed approximately 7% of the bits on the first dataset and 25 to 39% on the second.
 
 ![results](results/hashing.png)
 
-## Limits
+The model is much simpler than the model in the paper, and the second dataset has 5 training examples for each class. I used the loss from the paper, and the released code is different in some details. I counted the changed bits but did not measure their effect on search.
 
-It's a much simpler model than the paper's, and the second dataset has 5 training examples per class. I followed the loss as written in the paper, and the released code does a few things differently. I counted flipped bits but didn't check how much they hurt search.
-
-## Run it
+## Run the code
 
 ```
 pip install numpy scipy autograd aeon matplotlib

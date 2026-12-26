@@ -1,12 +1,12 @@
-# Does the most accurate forecaster understand the cause?
+# Forecast accuracy and causal answers on synthetic server data
 
-[Li Zhang](https://arxiv.org/abs/2503.14869) argues that a low forecasting error doesn't mean a model learned the right thing. I tested that on fake server data, where I know the true cause because I wrote it.
+[Li Zhang](https://arxiv.org/abs/2503.14869) writes that a low forecast error does not show that a model learned the correct mechanism. I tested this on synthetic server data with a known cause.
 
-Server load depends on incoming requests. I added a fan speed signal that causes nothing. In one version its log is shifted, so it leaks the next load value. In the other it only follows the current load. Then I doubled the requests for an hour and asked each model what would happen.
+The number of requests sets the server load. I added a fan speed signal that causes nothing. In one version, the fan log is shifted, so it contains the next load value. In the other version, the fan follows only the current load. I then doubled the requests for one hour and asked each model for the extra load.
 
-## What I found
+## Fan signal with the leak
 
-With the leaky fan, the most accurate models gave the worst answers:
+The models with the lowest normal error gave the worst answers.
 
 | Leaky fan | Normal error | Error after the fan changes | Predicted extra load (true: 106) |
 |---|---|---|---|
@@ -15,24 +15,24 @@ With the leaky fan, the most accurate models gave the worst answers:
 | Ridge, with fan | 3.41 | 14.8 | 70 |
 | Trees, with fan | 3.77 | 23.1 | 38 |
 
-Without the leak, the problem mostly went away:
+## Fan signal without the leak
+
+Most of the error is gone.
 
 | Fan without the leak | Normal error | Error after the fan changes | Predicted extra load (true: 106) |
 |---|---|---|---|
 | Ridge, with fan | 3.99 | 4.09 | 105 |
 | Trees, with fan | 4.38 | 4.54 | 82 |
 
-So a misleading signal only hurt when it told the model something the real causes didn't. This shows what a leak can do. It doesn't show that accurate models are usually wrong.
+The false signal caused damage only when it contained data that the real causes did not have. This result shows what a leak can do. It does not show that accurate models are usually wrong.
 
-The tree models guessed low either way, probably because trees go flat on values larger than they saw in training.
+The tree models gave low answers in both versions. A probable cause is that trees give constant predictions above the largest values in their training data.
 
 ![results](results/known.png)
 
-## Limits
+The data is synthetic and the true rule is linear, which helps ridge regression. I tried two types of false signal, and other types can give different results.
 
-The data is synthetic and the true rule is linear, which gives ridge regression an advantage. I tried two kinds of misleading signal, and others could behave differently.
-
-## Run it
+## Run the code
 
 ```
 pip install numpy scikit-learn matplotlib
